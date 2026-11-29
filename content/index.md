@@ -72,6 +72,12 @@ seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商�
 
 - <span class="story-year" data-y="1936">1936</span>![維也納貝格巷 19 號，佛洛伊德的住處與診所（C.Stadler/Bwag 攝，CC BY-SA 4.0）](<https://commons.wikimedia.org/wiki/Special:FilePath/Wien_-_Wohnhaus_Sigmund_Freuds.JPG?width=640>)[[完形治療 Gestalt Therapy|三分鐘後，那扇門關上]]完形治療：覺察、未竟事宜和空椅法
 
+## 人如何成為自己
+
+為什麼原本想要治療孩子的母親，反過來請心理師治療自己？
+
+- <span class="story-year" data-y="1930">1930 年代</span>![弗里德里希〈霧海上的旅人〉，約 1818](<https://commons.wikimedia.org/wiki/Special:FilePath/Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg?width=640>)[[個人中心治療 Person-Centered Therapy|她走到門邊，轉過身來]]個人中心治療：實現傾向、價值條件和三個核心條件──真誠一致、無條件積極關懷、正確同理心
+
 ## 其他筆記
 
 這些筆記還沒有故事，之後會陸續改寫。
@@ -83,9 +89,6 @@ seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商�
 - [[性心理發展階段]] — 佛洛伊德的五個階段，和固著後的性格
 - [[前伊底帕斯期]] — 三角關係出現之前，嬰兒和母親不分你我
 - [[《伊底帕斯王》（Oedipus Rex）]] — 伊底帕斯情結的名稱來源：索福克勒斯的悲劇
-
-### 人本取向
-- [[個人中心治療 Person-Centered Therapy]] — 羅傑斯的十九個命題、實現傾向、價值條件，和三個核心條件：真誠一致、無條件積極關懷、正確同理心
 
 ### 衡鑑與倫理
 - [[衡鑑與診斷的倫理議題]] — 診斷能幫助個案，也可能帶來文化偏誤和標籤
