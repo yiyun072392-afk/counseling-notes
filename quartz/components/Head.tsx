@@ -5,6 +5,7 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 import { GTM_ID, gtmHeadScript, gtmNavScript } from "../util/gtm"
+import { ADSENSE_CLIENT, adsenseSrc } from "../util/adsense"
 
 export default (() => {
   const Head: QuartzComponent = ({
@@ -99,6 +100,18 @@ export default (() => {
               dangerouslySetInnerHTML={{ __html: gtmHeadScript(GTM_ID) }}
             />
             <script data-persist="true" dangerouslySetInnerHTML={{ __html: gtmNavScript }} />
+          </>
+        )}
+        {ADSENSE_CLIENT && (
+          <>
+            <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
+            {/* AdSense Auto ads: Google decides placement; data-persist keeps it across SPA navigations */}
+            <script
+              async
+              data-persist="true"
+              src={adsenseSrc(ADSENSE_CLIENT)}
+              crossOrigin="anonymous"
+            />
           </>
         )}
         {coreStylesheet && <link rel="preload" href={coreStylesheet} as="style" />}
