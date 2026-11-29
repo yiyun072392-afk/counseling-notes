@@ -10,6 +10,8 @@ seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商�
 
 「關係圖譜」能看筆記之間怎麼串在一起，「隨機複習」能抽一篇舊筆記來讀。
 
+想知道誰在寫、筆記怎麼寫成的，可以看[[about|關於本站]]。
+
 ## 從這裡開始
 
 - <span class="story-year" data-y="1848">1848</span>![哈洛畫的蓋吉頭骨，1868](<https://commons.wikimedia.org/wiki/Special:FilePath/Phineas_gage_-_1868_skull_diagram.jpg>)[[額葉 Frontal Lobe|一根鐵棍穿過工頭的頭]]額葉：計畫、控制衝動和說話
