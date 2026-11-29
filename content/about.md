@@ -11,24 +11,25 @@ description: Kuripsy 故事心理學是什麼網站、誰在寫、為什麼用�
 
 ## 我是誰
 
-<img src="/attachments/kuri-avatar.png" alt="久里的頭像" width="115" height="115" style="float:right; margin:0 0 1em 1em; border-radius:50%;">
-
-我是久里（kuri，クリ）
-
-畢業於國立台灣藝術大學電影學系，專長是編劇。
-
-目前正在準備諮商心理研究所，目標是成為諮商心理師。
-
-Kuripsy 的名稱來源：
-
-- 我的故鄉苗栗的「栗」日文訓讀是「クリ」（kuri），漢字「久里」當筆名
-- psy（Ψ）則是心理學的英文 psychology。
-
-<div style="clear:both"></div>
+<div style="display:flex; gap:1.25rem; align-items:stretch;">
+<div style="flex:1 1 auto; min-width:0;">
+<p>我是久里（kuri，クリ）</p>
+<p>畢業於國立台灣藝術大學電影學系，專長是編劇。</p>
+<p>目前正在準備諮商心理研究所，目標是成為諮商心理師。</p>
+<p>Kuripsy 的名稱來源：</p>
+<ul>
+<li>我的故鄉苗栗的「栗」日文訓讀是「クリ」（kuri），漢字「久里」當筆名</li>
+<li>psy（Ψ）則是心理學的英文 psychology。</li>
+</ul>
+</div>
+<div style="flex:0 0 auto; align-self:stretch; aspect-ratio:1 / 1; min-width:96px; max-width:min(38%, 280px); display:flex; align-items:center;">
+<img src="/attachments/kuri-avatar.png" alt="久里的頭像" style="width:100%; height:auto; aspect-ratio:1 / 1; object-fit:cover; border-radius:50%; margin:0;">
+</div>
+</div>
 
 ## 為什麼用故事寫筆記
 
-每篇文章採用故事作為楔子的原因，除了我是編劇出身之外，最主要的原因還是受到閱讀前哨戰的瓦基[採訪 PAPAYA 電腦教室](https://youtu.be/9gAEF3D57qw?t=775)時提到：聖經裡的耶穌運用故事和比喻，幫助理解困難概念的作法。
+每篇文章採用故事作為楔子的原因，除了我是編劇出身之外，最主要的原因還是看過《閱讀前哨站》的瓦基[採訪 PAPAYA 電腦教室](https://youtu.be/9gAEF3D57qw?t=775)時提到：「聖經裡的耶穌運用故事和比喻，幫助理解困難概念」的作法。
 
 [教科書的撰寫方式](https://www.threads.com/@anxious_secure/post/Ddtfa6kn9hU)，本來就和我們平常閱讀的書籍不同，所以讀完很快就忘了。
 
@@ -95,7 +96,7 @@ Kuripsy 的名稱來源：
 - 安心專線 1925：衛福部的免付費專線，24 小時全年無休
 - 生命線 1995：24 小時全年無休
 - 張老師專線 1980：週一到週六 9:00–21:30、週日 9:00–17:00，中間有休息時段
-- 青壯世代心理健康支持方案：細節和連結可以看我在 Threads 的整理
+- 青壯世代心理健康支持方案：可以看我在 Threads 提供的連結，也歡迎來我的社群媒體交流喔～
 
 <blockquote data-theme="auto" class="text-post-media" data-text-post-permalink="https://www.threads.com/@anxious_secure/post/DX3pASwkX11" data-text-post-version="0" id="ig-tp-DX3pASwkX11" style="background:#FFF; border-width:1px; border-style:solid; border-color:#00000026; border-radius:16px; max-width:650px; margin:1px; min-width:270px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><a href="https://www.threads.com/@anxious_secure/post/DX3pASwkX11" style="background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; font-family:-apple-system, BlinkMacSystemFont, sans-serif;" target="_blank"><div style="padding:40px; display:flex; flex-direction:column; align-items:center;"><div style="font-size:15px; line-height:21px; color:#000000; font-weight:600;">在 Threads 查看</div></div></a></blockquote>
 <script async src="https://www.threads.com/embed.js"></script>
