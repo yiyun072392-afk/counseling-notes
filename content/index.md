@@ -66,6 +66,12 @@ seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商�
 
 - <span class="story-year">神話</span>![亞述浮雕〈制伏獅子的英雄〉，常被認為是吉爾伽美什](<https://commons.wikimedia.org/wiki/Special:FilePath/Hero_lion_Dur-Sharrukin_Louvre_AO19862.jpg?width=640>)[[存在主義治療 Existential Therapy|國王第一次害怕死亡]]存在主義治療：死亡、自由、孤獨和無意義
 
+## 人怎麼回到此時此刻
+
+從一扇關上的門開始，看完形治療怎麼把人拉回當下的覺察。
+
+- <span class="story-year" data-y="1936">1936</span>![維也納貝格巷 19 號，佛洛伊德的住處與診所（C.Stadler/Bwag 攝，CC BY-SA 4.0）](<https://commons.wikimedia.org/wiki/Special:FilePath/Wien_-_Wohnhaus_Sigmund_Freuds.JPG?width=640>)[[完形治療 Gestalt Therapy|三分鐘後，那扇門關上]]完形治療：覺察、未竟事宜和空椅法
+
 ## 其他筆記
 
 這些筆記還沒有故事，之後會陸續改寫。
