@@ -4,12 +4,12 @@ import Base from "./Base.astro"
 import Explorer from "../components/Explorer.astro"
 import { loadSite } from "../lib/notes.js"
 
-const { title, description, slug, href, crumbs = [], date, minutes, headings = [], backlinks = [], searchable = true, cover = null, coverNav = "" } = Astro.props
+const { title, description, slug, href, crumbs = [], date, minutes, headings = [], backlinks = [], searchable = true, cover = null, coverNav = "", seoTitle, noindex = false, jsonLd = null, ogType } = Astro.props
 const { tree } = await loadSite()
 const fmt = (d) => `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`
 ---
 
-<Base title={title} description={description} slug={slug} href={href}>
+<Base title={title} description={description} slug={slug} href={href} seoTitle={seoTitle} noindex={noindex} jsonLd={jsonLd} ogType={ogType} image={cover?.src}>
   <div class="page">
     <aside class="sidebar left">
       <button class="sidebar-search" type="button" data-search-open>

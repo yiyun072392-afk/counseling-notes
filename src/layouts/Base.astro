@@ -6,9 +6,22 @@ import { SITE } from "../lib/site.js"
 
 // 每次建置換一個版本號，瀏覽器才不會一直用舊的 site.js
 const BUILD = Date.now().toString(36)
-const { title, description = SITE.description, slug = "", href = "/", noindex = false } = Astro.props
-const fullTitle = slug === "index" ? SITE.name : `${title}${SITE.suffix}`
+// seoTitle：搜尋結果顯示的標題（frontmatter 寫了就用它，頁面上的大標不變）
+// jsonLd：結構化資料；image：分享預覽圖（沒給就用全站預設）
+const {
+  title,
+  description = SITE.description,
+  slug = "",
+  href = "/",
+  noindex = false,
+  seoTitle,
+  jsonLd = null,
+  ogType,
+  image,
+} = Astro.props
+const fullTitle = seoTitle ?? (slug === "index" ? SITE.name : `${title}${SITE.suffix}`)
 const canonical = new URL(href, SITE.url).href
+const ogImage = new URL(image ?? "/static/og-image.png", SITE.url).href
 ---
 
 <!doctype html>
@@ -24,9 +37,10 @@ const canonical = new URL(href, SITE.url).href
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content={slug === "index" ? "website" : "article"} />
-    <meta property="og:image" content={new URL("/static/og-image.png", SITE.url).href} />
+    <meta property="og:type" content={ogType ?? (slug === "index" ? "website" : "article")} />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
     <link rel="icon" href="/static/icon.png" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/index.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

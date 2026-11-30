@@ -4,6 +4,7 @@ import Note from "../layouts/Note.astro"
 import { loadSite, slugify, shortName } from "../lib/notes.js"
 import { folderUrl, folderHref } from "../lib/urls.js"
 import { MAIN_LINE, mainLineName, notesIn, readingOrder } from "../lib/mainline.js"
+import { SITE } from "../lib/site.js"
 
 export async function getStaticPaths() {
   const { notes, tree } = await loadSite()
@@ -64,6 +65,7 @@ export async function getStaticPaths() {
 }
 
 const { kind, note, node, crumbs, to } = Astro.props
+
 let folderTitle = ""
 let folderItems = []
 if (kind === "folder") {
@@ -78,6 +80,34 @@ if (kind === "folder") {
     ...node.children.map((c) => ({ href: c.href, title: mainLineName(c.path) ?? c.label, description: c.index?.description ?? `${c.count} 篇筆記`, folder: true })),
     ...files.map((n) => ({ href: n.href, title: shortName(n.title), description: n.description })),
   ]
+}
+// 結構化資料：告訴 Google 這頁是什麼、誰寫的、什麼時候更新
+const abs = (u) => new URL(u, SITE.url).href
+const author = { "@type": "Person", name: SITE.author.name, url: abs(SITE.author.url) }
+let jsonLd = null
+if (kind === "note") {
+  const isAbout = note.href === "/about"
+  jsonLd = {
+    "@context": "https://schema.org",
+    "@type": isAbout ? "AboutPage" : "Article",
+    ...(isAbout ? { name: note.title, mainEntity: author } : { headline: note.title, author }),
+    description: note.description,
+    inLanguage: "zh-TW",
+    url: abs(note.href),
+    mainEntityOfPage: abs(note.href),
+    image: abs(note.cover?.src ?? "/static/og-image.png"),
+    ...(note.date && { dateModified: note.date.toISOString() }),
+    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url, logo: abs("/static/icon.png") },
+  }
+} else if (kind === "folder") {
+  jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: folderTitle || node.label,
+    url: abs(node.href),
+    inLanguage: "zh-TW",
+    isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
+  }
 }
 ---
 
@@ -108,6 +138,8 @@ if (kind === "folder") {
       backlinks={note.backlinks}
       cover={note.cover}
       coverNav={note.coverNav}
+      seoTitle={note.seoTitle}
+      jsonLd={jsonLd}
     >
       <Fragment set:html={note.html} />
     </Note>
@@ -121,6 +153,8 @@ if (kind === "folder") {
       headings={node.index?.headings ?? []}
       backlinks={node.index?.backlinks ?? []}
       searchable={!!node.index}
+      jsonLd={jsonLd}
+      ogType="website"
     >
       {node.index && <Fragment set:html={node.index.html} />}
       <ul class="folder-list">

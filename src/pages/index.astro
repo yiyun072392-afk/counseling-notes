@@ -5,6 +5,7 @@ import Hero from "../components/Hero.astro"
 import MainLine from "../components/MainLine.astro"
 import Extras from "../components/Extras.astro"
 import { loadSite } from "../lib/notes.js"
+import { SITE } from "../lib/site.js"
 
 const { notes, bySlug } = await loadSite()
 const home = bySlug.get("index")
@@ -19,7 +20,22 @@ const middle = html.slice(wall < 0 ? 0 : wall, other < 0 ? html.length : other)
 const after = other < 0 ? "" : html.slice(other)
 ---
 
-<Base title={home.title} description={home.description} slug="index" href="/">
+<Base
+  title={home.title}
+  description={home.description}
+  slug="index"
+  href="/"
+  seoTitle={home.seoTitle}
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.name,
+    url: SITE.url,
+    inLanguage: "zh-TW",
+    description: home.description,
+    author: { "@type": "Person", name: SITE.author.name, url: new URL(SITE.author.url, SITE.url).href },
+  }}
+>
   <main class="home">
     <Hero notes={notes} />
     <div class="markdown-rendered">
