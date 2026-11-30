@@ -15,6 +15,7 @@ cover: "/static/covers/robertson-two-year-old.webp"
 coverFocus: "45,32"
 coverAlt: "羅伯遜紀錄片《兩歲孩子去醫院》，1952"
 coverCredit: "James Robertson"
+coverLink: "http://www.robertsonfilms.info/2_year_old.htm"
 ---
 
 ← [[精神分析 Psychoanalysis]]

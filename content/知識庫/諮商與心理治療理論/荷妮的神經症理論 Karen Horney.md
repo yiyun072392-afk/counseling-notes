@@ -13,6 +13,8 @@ tags:
 cover: "/static/covers/karen-horney.webp"
 coverFocus: "45,48"
 coverAlt: "凱倫．荷妮，1952"
+coverCredit: "Encyclopædia Britannica"
+coverLink: "https://www.britannica.com/biography/Karen-Horney"
 ---
 
 ← [[精神分析 Psychoanalysis]]
