@@ -917,31 +917,30 @@ body::after {
 }
 
 // 字體分工
-// 饅頭黑體：只用在首頁大標和 Kuripsy 品牌名（只有一種字重，不讓瀏覽器假加粗）
+// 饅頭黑體：首頁大標、Kuripsy 品牌名，以及主線故事的大分類（首頁和側邊選單）（只有一種字重，不讓瀏覽器假加粗）
 // Noto Sans TC：其他所有標題，越大越粗——2rem 以上 Black、1.3rem 以上 Bold、再小 SemiBold
 // 粉圓：內文
 .k-hero-title,
-.k-brand-name {
+.k-brand-name,
+.home-cards-heading,
+.home-group-title,
+.home-group-step,
+.ml-track-head {
   font-family: var(--k-display);
   font-weight: 400;
   color: var(--dark);
 }
 
 .article-title,
-.home-cards-heading,
 body[data-slug="index"] .markdown-rendered > h2,
 .k-card-title,
-.k-today-title,
-.home-group-step,
-.ml-step {
+.k-today-title {
   font-family: var(--headerFont);
   font-weight: 900;
   letter-spacing: 0.01em;
   color: var(--dark);
 }
 
-.home-group-title,
-.ml-track-head,
 .markdown-rendered h2 {
   font-family: var(--headerFont);
   font-weight: 700;
@@ -1272,11 +1271,12 @@ body[data-slug="index"] .home-cards {
 
 .home-cards-heading {
   margin: 0 0 1.5rem !important;
-  font-size: 2.4rem;
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  line-height: 1.1;
 }
 
 .home-group {
-  margin-top: 1.75rem;
+  margin-top: 2.75rem;
   scroll-margin-top: 1.5rem;
 }
 
@@ -1292,12 +1292,13 @@ body[data-slug="index"] .home-cards {
   line-height: 1;
   background: none;
   border-radius: 0;
-  font-size: 1.8rem;
+  font-size: clamp(2rem, 3vw, 2.8rem);
   color: #6f86ff;
 }
 
 .home-group-title {
-  font-size: 2rem;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 1.2;
 }
 
 .home-cards-grid {
@@ -1723,4 +1724,22 @@ body[data-slug="index"] .markdown-rendered > ul > li > a.internal {
       background: var(--highlight);
     }
   }
+}
+
+// 首頁主線故事的大分類：放在 .markdown-rendered 裡，要蓋過文章 h2、h3 的字體和大小
+.home-cards .home-cards-heading,
+.home-cards .home-group-title {
+  font-family: var(--k-display);
+  font-weight: 400;
+  color: var(--dark);
+}
+.home-cards .home-cards-heading {
+  margin-top: 0;
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  line-height: 1.1;
+}
+.home-cards .home-group-title {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 1.2;
 }
