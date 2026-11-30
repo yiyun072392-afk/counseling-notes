@@ -1,6 +1,11 @@
 ---
 title: 《伊底帕斯王》（Oedipus Rex）
 tags: []
+cover: "/static/covers/oedipus-at-colonus.webp"
+coverFocus: "55,45"
+coverAlt: "吉魯斯特〈伊底帕斯在科洛諾斯〉，1788"
+coverCredit: "Jean-Antoine-Théodore Giroust"
+coverLink: "https://commons.wikimedia.org/wiki/Special:Redirect/page/14812426"
 description: 《伊底帕斯王》劇情大綱：索福克里斯的古希臘悲劇，伊底帕斯追查殺害先王的凶手，最後發現就是自己。也是佛洛伊德伊底帕斯情結的典故來源。
 ---
 

@@ -118,6 +118,8 @@ export async function loadSite() {
         const start = n.html.indexOf('data-callout="quote"')
         const end = start < 0 ? -1 : n.html.indexOf("</div>\n</blockquote>", start)
         if (end >= 0) n.html = n.html.slice(0, end) + line + n.html.slice(end)
+        // 還沒有故事框的文章，來源就放在內文最上面、緊接著封面
+        else n.html = line + n.html
       }
     }
     n.links = r.links.filter((s) => s !== n.slug)
