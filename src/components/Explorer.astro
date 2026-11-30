@@ -1,34 +1,54 @@
 ---
-// 側邊選單：資料夾樹；目前所在的資料夾自動展開，目前的頁面標上 active
-import { shortName } from "../lib/notes.js"
-const { node, current = "", depth = 0 } = Astro.props
+// 側邊選單：照主線故事的三大區塊排，每個學科底下列文章
+// 目前所在的學科自動展開，目前的頁面標上 active
+import { loadSite, shortName } from "../lib/notes.js"
+import { MAIN_LINE, notesIn, readingOrder } from "../lib/mainline.js"
+const { current = "" } = Astro.props
+const { notes, bySlug, resolveNote } = await loadSite()
+const order = readingOrder(bySlug.get("index"), resolveNote)
+const tracks = MAIN_LINE.map((t) => ({
+  ...t,
+  items: t.items.map((it) => ({ ...it, href: `/知識庫/${it.folder}/`, list: notesIn(it.folder, notes, order) })),
+}))
 ---
 
-<ul class={depth === 0 ? "explorer" : "explorer-sub"}>
+<nav class="mainline-nav" aria-label="主線故事">
   {
-    node.children.map((f) => {
-      const open = current.startsWith(f.href) || depth === 0
-      return (
-        <li class="explorer-folder">
-          <details open={open}>
-            <summary>
-              <a href={f.href} class={current === f.href ? "active" : ""}>
-                {f.label}
-              </a>
-            </summary>
-            <Astro.self node={f} current={current} depth={depth + 1} />
-          </details>
-        </li>
-      )
-    })
-  }
-  {
-    node.files.map((n) => (
-      <li>
-        <a href={n.href} class={current === n.href ? "active" : ""}>
-          {shortName(n.title)}
+    tracks.map((t, i) => (
+      <section class="ml-track">
+        <a class="ml-track-head" href={`/#track-${i + 1}`}>
+          <span class="ml-step">{String(i + 1).padStart(2, "0")}</span>
+          {t.title}
         </a>
-      </li>
+        <ul class="ml-subjects">
+          {t.items.map((it) =>
+            it.list.length === 0 ? (
+              <li class="ml-subject is-empty">
+                <span>{it.name}</span>
+                <span class="ml-count">未開墾</span>
+              </li>
+            ) : (
+              <li class="ml-subject">
+                <details open={current.startsWith(encodeURI(it.href)) || current.startsWith(it.href) || it.list.some((n) => n.href === current)}>
+                  <summary>
+                    <span>{it.name}</span>
+                    <span class="ml-count">{it.list.length}</span>
+                  </summary>
+                  <ol class="ml-notes">
+                    {it.list.map((n) => (
+                      <li>
+                        <a href={n.href} class={n.href === current ? "active" : ""} aria-current={n.href === current ? "page" : undefined}>
+                          {shortName(n.title)}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              </li>
+            ),
+          )}
+        </ul>
+      </section>
     ))
   }
-</ul>
+</nav>

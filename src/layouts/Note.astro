@@ -17,10 +17,7 @@ const fmt = (d) => `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()
         搜尋筆記
       </button>
       <button class="random-note sidebar-random" type="button">隨機複習一篇</button>
-      <details class="explorer-wrap" open>
-        <summary>所有筆記</summary>
-        <Explorer node={tree} current={href} />
-      </details>
+      <Explorer current={href} />
     </aside>
 
     <main class="center">

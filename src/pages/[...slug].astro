@@ -2,6 +2,7 @@
 // 文章頁、資料夾頁，以及舊網址和別名的轉址頁
 import Note from "../layouts/Note.astro"
 import { loadSite, slugify, shortName } from "../lib/notes.js"
+import { MAIN_LINE, mainLineName, notesIn, readingOrder } from "../lib/mainline.js"
 
 export async function getStaticPaths() {
   const { notes, tree } = await loadSite()
@@ -17,7 +18,14 @@ export async function getStaticPaths() {
     }
   }
   collect(tree, [])
-  const trailOf = (dir) => folders.find((f) => f.node.path === dir)?.trail ?? []
+  // 頁首路徑照主線故事的分類：首頁 › 三大區塊 › 學科
+  const trailOf = (dir) => {
+    for (const [i, t] of MAIN_LINE.entries()) {
+      const it = t.items.find((x) => dir === `知識庫/${x.folder}` || dir.startsWith(`知識庫/${x.folder}/`))
+      if (it) return [{ label: t.title, href: `/#track-${i + 1}` }, { label: it.name, href: `/知識庫/${it.folder}/` }]
+    }
+    return folders.find((f) => f.node.path === dir)?.trail ?? []
+  }
 
   for (const n of notes) {
     if (n.slug === "index" || n.isFolderIndex) continue
@@ -26,7 +34,8 @@ export async function getStaticPaths() {
   for (const { node, trail } of folders) {
     const slug = slugify(node.path)
     taken.add(slug)
-    paths.push({ params: { slug }, props: { kind: "folder", node, crumbs: trail.slice(0, -1) } })
+    const own = trailOf(node.path)
+    paths.push({ params: { slug }, props: { kind: "folder", node, crumbs: own.length && own.at(-1).href === node.href ? own.slice(0, -1) : trail.slice(0, -1) } })
   }
 
   // 轉址：別名（aliases）和 Quartz 時期留下的大寫網址，都導向正式網址
@@ -44,7 +53,21 @@ export async function getStaticPaths() {
 }
 
 const { kind, note, node, crumbs, to } = Astro.props
-const folderItems = kind === "folder" ? [...node.children.map((c) => ({ href: c.href, title: c.label, description: c.index?.description ?? `${c.count} 篇筆記`, folder: true })), ...node.files.map((n) => ({ href: n.href, title: shortName(n.title), description: n.description }))] : []
+let folderTitle = ""
+let folderItems = []
+if (kind === "folder") {
+  const { bySlug, resolveNote } = await loadSite()
+  const order = readingOrder(bySlug.get("index"), resolveNote)
+  const files = [...node.files].sort((a, b) => {
+    const r = (n) => (order.indexOf(n.slug) < 0 ? order.length : order.indexOf(n.slug))
+    return r(a) - r(b)
+  })
+  folderTitle = mainLineName(node.path) ?? node.label
+  folderItems = [
+    ...node.children.map((c) => ({ href: c.href, title: mainLineName(c.path) ?? c.label, description: c.index?.description ?? `${c.count} 篇筆記`, folder: true })),
+    ...files.map((n) => ({ href: n.href, title: shortName(n.title), description: n.description })),
+  ]
+}
 ---
 
 {
@@ -77,8 +100,8 @@ const folderItems = kind === "folder" ? [...node.children.map((c) => ({ href: c.
     </Note>
   ) : (
     <Note
-      title={node.label}
-      description={node.index?.description ?? `${node.label}：${node.count} 篇筆記`}
+      title={folderTitle}
+      description={node.index?.description ?? `${folderTitle}：${node.count} 篇筆記`}
       slug={slugify(node.path) + "/index"}
       href={node.href}
       crumbs={crumbs}

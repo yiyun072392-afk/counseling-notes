@@ -1596,3 +1596,105 @@ a.tag-link {
 body[data-slug="index"] .markdown-rendered > ul > li > a.internal {
   border-bottom: 0;
 }
+
+// ── 側邊選單：主線故事 ─────────────────────────
+.mainline-nav {
+  margin-top: 1.5rem;
+}
+
+.ml-track {
+  margin-bottom: 1.5rem;
+}
+
+.ml-track-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  font-family: var(--k-display);
+  font-size: 1.15rem;
+  color: var(--dark);
+  &:hover {
+    color: var(--dark);
+  }
+}
+
+.ml-step {
+  color: #6f86ff;
+}
+
+.ml-subjects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ml-subject {
+  margin: 0.15rem 0;
+
+  summary,
+  &.is-empty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 36px;
+    padding: 0 0.6rem;
+    border-radius: 8px;
+    color: var(--darkgray);
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--dark);
+    }
+  }
+
+  details[open] > summary {
+    color: var(--dark);
+  }
+
+  &.is-empty {
+    color: #4f5675;
+  }
+}
+
+.ml-count {
+  font-size: 0.75rem;
+  color: var(--secondary);
+  .is-empty & {
+    color: #4f5675;
+  }
+}
+
+.ml-notes {
+  list-style: none;
+  margin: 0.2rem 0 0.6rem 0.9rem;
+  padding: 0 0 0 0.6rem;
+  border-left: 1px solid var(--lightgray);
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    line-height: 1.45;
+    color: var(--gray);
+    &:hover {
+      color: var(--dark);
+    }
+    &.active {
+      color: var(--dark);
+      background: var(--highlight);
+    }
+  }
+}
