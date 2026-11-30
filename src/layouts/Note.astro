@@ -42,6 +42,18 @@ const fmt = (d) => `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()
               {minutes && <span>　約 {minutes} 分鐘讀完</span>}
             </p>
           )}
+          {date && (
+            <div class="tts" hidden>
+              <button class="tts-play" type="button" aria-label="朗讀這篇文章">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                <span>朗讀</span>
+              </button>
+              <button class="tts-stop" type="button" aria-label="停止朗讀" hidden>
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"></rect></svg>
+              </button>
+              <button class="tts-rate" type="button" aria-label="朗讀速度">1x</button>
+            </div>
+          )}
           {coverNav && <div class="article-hero-nav" set:html={coverNav} />}
         </div>
       </header>

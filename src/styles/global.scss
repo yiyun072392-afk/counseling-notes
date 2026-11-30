@@ -342,6 +342,69 @@ button {
   }
 }
 
+// ── 朗讀按鈕 ──
+.tts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -0.75rem 0 1.5rem;
+
+  &[hidden] {
+    display: none;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    padding: 0 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(5, 6, 10, 0.45);
+    color: #fff;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--secondary);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .tts-play {
+    background: var(--k-blue);
+    border-color: var(--k-blue);
+  }
+
+  .tts-stop,
+  .tts-rate {
+    padding: 0 0.7rem;
+  }
+}
+
+.article-hero.has-cover .tts {
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+}
+
+// 正在念的那一段
+.markdown-rendered.tts-on {
+  h2, h3, h4, p, li, .callout-title {
+    cursor: pointer;
+  }
+}
+
+.markdown-rendered .tts-current {
+  border-radius: 6px;
+  background: rgba(70, 110, 255, 0.18);
+  box-shadow: 0 0 0 6px rgba(70, 110, 255, 0.18);
+}
+
 // 故事框最底下的封面圖片來源
 .markdown-rendered .cover-credit {
   margin-top: 1.25rem;

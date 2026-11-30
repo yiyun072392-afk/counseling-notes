@@ -218,3 +218,163 @@
     addEventListener("resize", all)
   }
 })()
+
+// ── 朗讀：用瀏覽器內建的語音，一段一段念文章，念到哪段就標亮哪段 ──
+// 朗讀中點任何一段，就從那段開始念；不支援語音的瀏覽器不顯示按鈕
+;(() => {
+  const box = document.querySelector(".tts")
+  const article = document.querySelector("article.markdown-rendered")
+  const synth = window.speechSynthesis
+  if (!box || !article || !synth || !window.SpeechSynthesisUtterance) return
+
+  const playBtn = box.querySelector(".tts-play")
+  const stopBtn = box.querySelector(".tts-stop")
+  const rateBtn = box.querySelector(".tts-rate")
+  const label = playBtn.querySelector("span")
+  const RATES = [1, 1.25, 1.5, 0.8]
+  let rate = Number(localStorage.getItem("tts-rate")) || 1
+  rateBtn.textContent = rate + "x"
+
+  // 要念的段落：故事、標題、內文和清單；跳過目錄、測驗、圖片來源、程式碼
+  const SKIP = ".story-toc, .quiz, .callout[data-callout='quiz'], .cover-credit, pre, figure, .k-extras"
+  // 「待補」是寫給自己的待辦，念到那裡就停
+  const blocks = () => {
+    const all = [...article.querySelectorAll("h2, h3, h4, p, li, blockquote > .callout-title")]
+    const end = all.findIndex((el) => el.tagName === "H2" && el.textContent.trim() === "待補")
+    return (end < 0 ? all : all.slice(0, end)).filter(
+      (el) =>
+        !el.closest(SKIP) &&
+        !(el.tagName === "P" && el.closest("li")) &&
+        !el.querySelector(":scope > p, :scope > ul, :scope > ol") &&
+        clean(el).length > 0,
+    )
+  }
+  // 只念這一層的文字；清單項目裡的子清單會各自另外念
+  const clean = (el) => {
+    const c = el.cloneNode(true)
+    c.querySelectorAll("ul, ol, sup, .footnote-ref").forEach((n) => n.remove())
+    return c.textContent.replace(/^[←→\s]+/, "").replace(/\s+/g, " ").trim()
+  }
+
+  // 挑中文語音：優先台灣華語，其次任何中文
+  let voice = null
+  const pickVoice = () => {
+    const vs = synth.getVoices()
+    voice =
+      vs.find((v) => /zh[-_]TW/i.test(v.lang)) ||
+      vs.find((v) => /zh[-_](HK|Hant)/i.test(v.lang)) ||
+      vs.find((v) => /^zh/i.test(v.lang)) ||
+      null
+  }
+  pickVoice()
+  synth.addEventListener?.("voiceschanged", pickVoice)
+
+  let list = []
+  let idx = 0
+  let state = "idle" // idle | playing | paused
+  let run = 0 // 每次重新開始都換一個號碼，舊的念完事件就不會干擾
+
+  const mark = () => {
+    article.querySelectorAll(".tts-current").forEach((n) => n.classList.remove("tts-current"))
+    const el = list[idx]
+    if (!el) return
+    el.classList.add("tts-current")
+    const r = el.getBoundingClientRect()
+    if (r.top < 80 || r.bottom > innerHeight - 40) el.scrollIntoView({ behavior: "smooth", block: "center" })
+  }
+
+  // 太長的段落切成句子，避免某些瀏覽器念到一半自己停掉
+  const chunks = (text) => {
+    const parts = text.match(/[^。！？!?；;]+[。！？!?；;]*/g) || [text]
+    const out = []
+    let buf = ""
+    for (const p of parts) {
+      if ((buf + p).length > 120 && buf) {
+        out.push(buf)
+        buf = p
+      } else buf += p
+    }
+    if (buf) out.push(buf)
+    return out
+  }
+
+  const speakFrom = (i) => {
+    const my = ++run
+    synth.cancel()
+    idx = i
+    if (idx >= list.length) return stop()
+    mark()
+    const pieces = chunks(clean(list[idx]))
+    let k = 0
+    const next = () => {
+      if (my !== run) return
+      if (k >= pieces.length) return speakFrom(idx + 1)
+      const u = new SpeechSynthesisUtterance(pieces[k++])
+      u.lang = voice?.lang || "zh-TW"
+      if (voice) u.voice = voice
+      u.rate = rate
+      u.onend = next
+      u.onerror = (e) => {
+        if (my === run && e.error !== "interrupted" && e.error !== "canceled") next()
+      }
+      synth.speak(u)
+    }
+    next()
+  }
+
+  const setUI = () => {
+    const playing = state === "playing"
+    label.textContent = playing ? "暫停" : state === "paused" ? "繼續" : "朗讀"
+    playBtn.setAttribute("aria-label", playing ? "暫停朗讀" : "朗讀這篇文章")
+    playBtn.querySelector("svg").innerHTML = playing
+      ? '<rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect>'
+      : '<path d="M8 5v14l11-7z"></path>'
+    stopBtn.hidden = state === "idle"
+    article.classList.toggle("tts-on", state !== "idle")
+  }
+
+  const stop = () => {
+    run++
+    synth.cancel()
+    state = "idle"
+    idx = 0
+    article.querySelectorAll(".tts-current").forEach((n) => n.classList.remove("tts-current"))
+    setUI()
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (state === "playing") {
+      // 暫停：直接停掉，記住念到哪一段，繼續時從這段開頭重念（手機上 pause() 不可靠）
+      run++
+      synth.cancel()
+      state = "paused"
+    } else {
+      if (state === "idle") list = blocks()
+      state = "playing"
+      speakFrom(idx)
+    }
+    setUI()
+  })
+  stopBtn.addEventListener("click", stop)
+  rateBtn.addEventListener("click", () => {
+    rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]
+    rateBtn.textContent = rate + "x"
+    try {
+      localStorage.setItem("tts-rate", rate)
+    } catch {}
+    if (state === "playing") speakFrom(idx)
+  })
+
+  // 朗讀中點某一段（不是點連結），就從那段開始念
+  article.addEventListener("click", (e) => {
+    if (state === "idle" || e.target.closest("a, button, summary, input")) return
+    const i = list.findIndex((el) => el.contains(e.target))
+    if (i < 0) return
+    state = "playing"
+    setUI()
+    speakFrom(i)
+  })
+
+  addEventListener("pagehide", () => synth.cancel())
+  box.hidden = false
+})()
