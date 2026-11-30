@@ -4,6 +4,8 @@ import "../styles/global.scss"
 import Nav from "../components/Nav.astro"
 import { SITE } from "../lib/site.js"
 
+// 每次建置換一個版本號，瀏覽器才不會一直用舊的 site.js
+const BUILD = Date.now().toString(36)
 const { title, description = SITE.description, slug = "", href = "/", noindex = false } = Astro.props
 const fullTitle = slug === "index" ? SITE.name : `${title}${SITE.suffix}`
 const canonical = new URL(href, SITE.url).href
@@ -62,6 +64,6 @@ const canonical = new URL(href, SITE.url).href
         <p class="footer-copy">© {new Date().getFullYear()} Kuripsy 故事心理學</p>
       </footer>
     </div>
-    <script is:inline src="/static/js/site.js" defer></script>
+    <script is:inline src={`/static/js/site.js?v=${BUILD}`} defer></script>
   </body>
 </html>
