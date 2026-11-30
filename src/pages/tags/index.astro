@@ -8,7 +8,7 @@ for (const n of notes) for (const t of n.tags) tags.set(t, (tags.get(t) ?? 0) + 
 const list = [...tags].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hant"))
 ---
 
-<Note title="所有標籤" description="Kuripsy 故事心理學的所有標籤" slug="tags/index" href="/tags/" searchable={false}>
+<Note title="所有標籤" description="Kuripsy 故事心理學的所有標籤" slug="tags/index" href="/tags/" searchable={false} noindex ogType="website">
   <ul class="tag-cloud">
     {list.map(([t, c]) => (
       <li>
