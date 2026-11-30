@@ -342,6 +342,25 @@ button {
   }
 }
 
+// YouTube 影片：寬度跟著內文欄，維持 16:9
+.markdown-rendered .video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.25rem 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
 // ── 朗讀按鈕 ──
 .tts {
   display: flex;

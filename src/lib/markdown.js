@@ -145,6 +145,76 @@ function rehypeLinks() {
   }
 }
 
+// ── YouTube 影片：Obsidian 的 ![](YouTube 網址) 寫法轉成播放器；所有 YouTube 播放器都跟著欄寬縮放 ──
+function youtubeId(url) {
+  try {
+    const u = new URL(url)
+    const host = u.hostname.replace(/^www\.|^m\./, "")
+    let id = null
+    if (host === "youtu.be") id = u.pathname.slice(1)
+    else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+      if (u.pathname === "/watch") id = u.searchParams.get("v")
+      else {
+        const m = u.pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/)
+        if (m) id = m[1]
+      }
+    }
+    if (!id) return null
+    // 起始秒數：t=90、t=1m30s 或 start=90
+    const t = u.searchParams.get("t") ?? u.searchParams.get("start")
+    let start = 0
+    if (t) {
+      const m = String(t).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/)
+      if (m) start = (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0)
+    }
+    return { id, start }
+  } catch {
+    return null
+  }
+}
+
+function rehypeYoutube() {
+  const frame = ({ id, start }, title) => ({
+    type: "element",
+    tagName: "iframe",
+    properties: {
+      src: `https://www.youtube.com/embed/${id}${start ? `?start=${start}` : ""}`,
+      title: title || "YouTube 影片",
+      loading: "lazy",
+      allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+      referrerPolicy: "strict-origin-when-cross-origin",
+      allowFullScreen: true,
+    },
+    children: [],
+  })
+  const wrap = (child) => ({ type: "element", tagName: "div", properties: { className: ["video-embed"] }, children: [child] })
+  return (tree) => {
+    visit(tree, "element", (node, index, parent) => {
+      if (!parent || index == null) return
+      if (node.tagName === "img") {
+        const yt = youtubeId(String(node.properties.src ?? ""))
+        if (!yt) return
+        const v = wrap(frame(yt, node.properties.alt))
+        // 圖片單獨成一段時，整段換成播放器，避免 <p> 裡面包 <div>
+        if (parent.tagName === "p" && parent.children.filter((c) => !(c.type === "text" && !c.value.trim())).length === 1) {
+          Object.assign(parent, v)
+        } else parent.children[index] = v
+        return
+      }
+      if (node.tagName === "iframe" && youtubeId(String(node.properties.src ?? ""))) {
+        if (parent.properties?.className?.includes?.("video-embed")) return
+        delete node.properties.width
+        delete node.properties.height
+        node.properties.loading ??= "lazy"
+        const v = wrap({ ...node })
+        if (parent.tagName === "p" && parent.children.filter((c) => !(c.type === "text" && !c.value.trim())).length === 1) {
+          Object.assign(parent, v)
+        } else parent.children[index] = v
+      }
+    })
+  }
+}
+
 // ── 故事後面自動插入「本文目錄」，並收集小標題給右側目錄用 ───────────
 function rehypeStoryToc({ headings }) {
   return (tree) => {
@@ -215,6 +285,7 @@ export async function renderMarkdown(md, { resolveNote, resolveAsset, toc = true
       },
     })
     .use(rehypeRaw)
+    .use(rehypeYoutube)
     .use(rehypeSlug)
     .use(rehypeLinks)
   if (toc) p = p.use(rehypeStoryToc, { headings })
