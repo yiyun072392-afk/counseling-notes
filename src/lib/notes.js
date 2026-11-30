@@ -5,6 +5,7 @@ import path from "node:path"
 import { execSync } from "node:child_process"
 import matter from "gray-matter"
 import { renderMarkdown } from "./markdown.js"
+import { noteUrl, folderHref } from "./urls.js"
 
 export const CONTENT = path.resolve("content")
 
@@ -52,14 +53,17 @@ export async function loadSite() {
     const name = path.basename(rel, ".md")
     const isFolderIndex = name === "index"
     const dir = path.dirname(rel) === "." ? "" : path.dirname(rel).replace(/\\/g, "/")
+    // slug 是內部用的代號（沿用中文路徑）；url 才是網站上實際的英文網址
     let slug = slugify(rel)
+    const url = isFolderIndex ? "" : noteUrl(dir, name, data.slug)
     // 首頁是 index；資料夾裡的 index.md 是那個資料夾的介紹頁
-    const href = slug === "index" ? "/" : isFolderIndex ? "/" + slug.replace(/\/index$/, "") + "/" : "/" + slug
+    const href = slug === "index" ? "/" : isFolderIndex ? folderHref(dir) : "/" + url
     return {
       rel,
       name,
       dir,
       slug,
+      url,
       href,
       isFolderIndex,
       title: data.title ?? name,
@@ -137,7 +141,7 @@ function buildTree(notes) {
   }
   const finish = (node) => {
     node.label = node.index?.title ?? node.name
-    node.href = "/" + slugify(node.path) + "/"
+    node.href = folderHref(node.path)
     const rank = (f) => {
       const i = ORDER.indexOf(f.label)
       return i < 0 ? ORDER.length : i

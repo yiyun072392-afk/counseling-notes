@@ -2,12 +2,13 @@
 // 文章頁、資料夾頁，以及舊網址和別名的轉址頁
 import Note from "../layouts/Note.astro"
 import { loadSite, slugify, shortName } from "../lib/notes.js"
+import { folderUrl, folderHref } from "../lib/urls.js"
 import { MAIN_LINE, mainLineName, notesIn, readingOrder } from "../lib/mainline.js"
 
 export async function getStaticPaths() {
   const { notes, tree } = await loadSite()
   const paths = []
-  const taken = new Set(notes.map((n) => n.slug))
+  const taken = new Set(notes.map((n) => n.url))
 
   const folders = []
   const collect = (node, trail) => {
@@ -22,18 +23,25 @@ export async function getStaticPaths() {
   const trailOf = (dir) => {
     for (const [i, t] of MAIN_LINE.entries()) {
       const it = t.items.find((x) => dir === `知識庫/${x.folder}` || dir.startsWith(`知識庫/${x.folder}/`))
-      if (it) return [{ label: t.title, href: `/#track-${i + 1}` }, { label: it.name, href: `/知識庫/${it.folder}/` }]
+      if (it) return [{ label: t.title, href: `/#track-${i + 1}` }, { label: it.name, href: folderHref(`知識庫/${it.folder}`) }]
     }
     return folders.find((f) => f.node.path === dir)?.trail ?? []
   }
 
   for (const n of notes) {
     if (n.slug === "index" || n.isFolderIndex) continue
-    paths.push({ params: { slug: n.slug }, props: { kind: "note", note: n, crumbs: trailOf(n.dir) } })
+    paths.push({ params: { slug: n.url }, props: { kind: "note", note: n, crumbs: trailOf(n.dir) } })
   }
+  // 「知識庫」這一層沒有自己的頁面，舊網址 /知識庫/ 轉回首頁
+  const folderRedirects = []
   for (const { node, trail } of folders) {
-    const slug = slugify(node.path)
+    const slug = folderUrl(node.path)
+    if (!slug) {
+      folderRedirects.push([slugify(node.path), "/"])
+      continue
+    }
     taken.add(slug)
+    folderRedirects.push([slugify(node.path), node.href])
     const own = trailOf(node.path)
     paths.push({ params: { slug }, props: { kind: "folder", node, crumbs: own.length && own.at(-1).href === node.href ? own.slice(0, -1) : trail.slice(0, -1) } })
   }
@@ -44,9 +52,12 @@ export async function getStaticPaths() {
     taken.add(from)
     paths.push({ params: { slug: from }, props: { kind: "redirect", to } })
   }
+  // 舊的中文網址（Quartz 時期和換成英文網址之前）都轉到新的英文網址
+  for (const [from, to] of folderRedirects) redirect(from, to)
   for (const n of notes) {
+    if (n.slug !== "index" && !n.isFolderIndex) redirect(n.slug, n.href)
     const upper = n.rel.replace(/\.md$/, "").split("/").map((s) => s.trim().replace(/\s+/g, "-")).join("/")
-    if (upper !== n.slug) redirect(upper, n.href)
+    if (n.slug !== "index") redirect(n.isFolderIndex ? upper.replace(/\/index$/, "") : upper, n.href)
     for (const a of n.aliases) redirect(slugify(a), n.href)
   }
   return paths

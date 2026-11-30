@@ -1,6 +1,7 @@
 ---
 // 側邊選單：照主線故事的三大區塊排，每個學科底下列文章
 // 目前所在的學科自動展開，目前的頁面標上 active
+import { folderHref } from "../lib/urls.js"
 import { loadSite, shortName } from "../lib/notes.js"
 import { MAIN_LINE, notesIn, readingOrder } from "../lib/mainline.js"
 const { current = "" } = Astro.props
@@ -8,7 +9,7 @@ const { notes, bySlug, resolveNote } = await loadSite()
 const order = readingOrder(bySlug.get("index"), resolveNote)
 const tracks = MAIN_LINE.map((t) => ({
   ...t,
-  items: t.items.map((it) => ({ ...it, href: `/知識庫/${it.folder}/`, list: notesIn(it.folder, notes, order) })),
+  items: t.items.map((it) => ({ ...it, href: folderHref(`知識庫/${it.folder}`), list: notesIn(it.folder, notes, order) })),
 }))
 ---
 

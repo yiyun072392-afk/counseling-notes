@@ -1,6 +1,7 @@
 ---
 // 首頁「主線故事」：三大區塊，從心理學的基礎走到諮商室
 // 資料夾名稱要和 content/知識庫/ 底下的一致；#track-1～3 給頁首選單用
+import { folderHref } from "../lib/urls.js"
 import { MAIN_LINE as groups } from "../lib/mainline.js"
 const { notes } = Astro.props
 const countIn = (folder) => notes.filter((n) => !n.isFolderIndex && n.rel.startsWith(`知識庫/${folder}/`)).length
@@ -19,7 +20,7 @@ const countIn = (folder) => notes.filter((n) => !n.isFolderIndex && n.rel.starts
           {g.items.map(({ folder, name }) => {
             const count = countIn(folder)
             return count > 0 ? (
-              <a class="home-card" href={`/知識庫/${folder}/`}>
+              <a class="home-card" href={folderHref(`知識庫/${folder}`)}>
                 <span class="home-card-title">{name}</span>
                 <span class="home-card-count">{count} 篇</span>
               </a>
