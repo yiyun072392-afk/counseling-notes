@@ -45,8 +45,8 @@ description: Kuripsy 故事心理學是什麼網站、誰在寫、為什麼用�
 筆記裡的故事開場目前有 4 種來源：
 
 - 心理學史，例如：[[完形治療 Gestalt Therapy|皮爾斯追星失敗]]
-- 著名案例，例如：[[顳葉 Temporal Lobe|病人 H.M.]] 或[[額葉 Frontal Lobe|工頭蓋吉]]
-- 虛構案例，例如：[[小腦 Cerebellum|天才外科醫師的小腦受損]]是取材自《白色巨塔》
+- 真實案例，例如：[[顳葉 Temporal Lobe|病人 H.M.]] 或[[額葉 Frontal Lobe|工頭蓋吉]]
+- 虛構情境，例如：[[小腦 Cerebellum|天才外科醫師的小腦受損]]是取材自《白色巨塔》
 - 神話傳說，例如：[[存在主義治療 Existential Therapy|《吉爾伽美什史詩》]]
 
 每篇故事開頭都會標明是哪一種，避免混淆。

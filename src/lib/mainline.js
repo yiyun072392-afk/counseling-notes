@@ -32,14 +32,55 @@ export const MAIN_LINE = [
   },
 ]
 
-// 主線的閱讀順序：照首頁故事牆的連結順序，但跳過「從這裡開始」那一區（那裡挑的是入門故事，不是閱讀順序）
+// 主線的閱讀順序（側邊選單、學科頁的排序）
+// 首頁故事牆改成依故事類型分區後，閱讀順序就不能再跟著故事牆走，所以固定寫在這裡；
+// 新文章加到這個清單裡想要的位置。清單沒列到、但首頁有連到的文章，照首頁出現的順序排在後面
+export const READING_ORDER = [
+  "about",
+  "神經系統",
+  "神經元 Neuron",
+  "脊髓 Spinal Cord",
+  "軀體神經系統 Somatic Nervous System",
+  "自律神經系統 Autonomic Nervous System",
+  "腦幹 Brainstem",
+  "小腦 Cerebellum",
+  "間腦 Diencephalon",
+  "大腦皮質 Cerebral Cortex",
+  "額葉 Frontal Lobe",
+  "頂葉 Parietal Lobe",
+  "枕葉 Occipital Lobe",
+  "顳葉 Temporal Lobe",
+  "社會心理學導論",
+  "精神分析 Psychoanalysis",
+  "伊底帕斯情結 Oedipus Complex",
+  "心理社會發展階段",
+  "夢的解析 The Interpretation of Dreams",
+  "移情與反移情 Transference and Countertransference",
+  "分析心理學 Analytical Psychology",
+  "精神分析的女性主義批判",
+  "荷妮的神經症理論 Karen Horney",
+  "自我防衛機制 Ego-defense mechanisms",
+  "客體關係理論 Object Relations Theory",
+  "自體心理學 Self Psychology",
+  "依附理論 Attachment Theory",
+  "存在主義治療 Existential Therapy",
+  "完形治療 Gestalt Therapy",
+  "個人中心治療 Person-Centered Therapy",
+  "失語症 Aphasia",
+  "性心理發展階段",
+  "前伊底帕斯期",
+  "《伊底帕斯王》（Oedipus Rex）",
+  "衡鑑與診斷的倫理議題",
+]
+
 export function readingOrder(home, resolveNote) {
-  const body = home.body.replace(/###\s*從這裡開始[\s\S]*?(?=\n###?\s)/, "")
   const order = []
-  for (const m of body.matchAll(/\[\[([^\]|#]+)/g)) {
-    const n = resolveNote(m[1])
+  const add = (name) => {
+    const n = resolveNote(name)
     if (n && !order.includes(n.slug)) order.push(n.slug)
   }
+  READING_ORDER.forEach(add)
+  for (const m of home.body.matchAll(/\[\[([^\]|#]+)/g)) add(m[1])
   return order
 }
 
