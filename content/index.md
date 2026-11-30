@@ -11,7 +11,7 @@ seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商�
 ### 從這裡開始
 
 - <span class="story-year" data-y="1848">1848</span>![費尼斯．蓋吉與那根鐵棍的肖像照](/static/covers/phineas-gage.webp#f=50,28)[[額葉 Frontal Lobe|一根鐵棍穿過工頭的頭]]額葉：計畫、控制衝動和說話
-- <span class="story-year" data-y="1953">1953</span>![卡哈爾手繪的海馬迴，1911](<https://commons.wikimedia.org/wiki/Special:FilePath/CajalHippocampus_(modified).png?width=640#f=50,50>)[[顳葉 Temporal Lobe|手術後，他再也記不住新的事]]顳葉：海馬迴、記憶和語言理解
+- <span class="story-year" data-y="1953">1953</span>![H.M.（亨利．莫萊森），60 歲](/static/covers/henry-molaison.webp#f=55,35)[[顳葉 Temporal Lobe|手術後，他再也記不住新的事]]顳葉：海馬迴、記憶和語言理解
 - <span class="story-year" data-y="1952">1952</span>![羅伯遜紀錄片《兩歲孩子去醫院》，1952](/static/covers/robertson-two-year-old.webp#f=45,32)[[依附理論 Attachment Theory|兩歲女孩住院八天，媽媽不能陪]]依附理論：四種依附類型，和長大後的親密關係
 
 ### 神經怎麼把命令送到全身
@@ -35,7 +35,7 @@ seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商�
 - <span class="story-year" data-y="1848">1848</span>![費尼斯．蓋吉與那根鐵棍的肖像照](/static/covers/phineas-gage.webp#f=50,28)[[額葉 Frontal Lobe|一根鐵棍穿過工頭的頭]]額葉：計畫、控制衝動和說話
 - <span class="story-year" data-y="1967">1967</span>![《格雷氏解剖學》的腦葉分區圖](<https://commons.wikimedia.org/wiki/Special:FilePath/Brain_diagram_without_text.svg?width=640#f=65,35>)[[頂葉 Parietal Lobe|畫家中風後，自畫像只剩右半邊]]頂葉：觸覺、空間和半側忽略
 - <span class="story-year" data-y="1904">1904</span>![《格雷氏解剖學》的視覺路徑圖](<https://commons.wikimedia.org/wiki/Special:FilePath/Gray722.png?width=640#f=50,22>)[[枕葉 Occipital Lobe|後腦中彈的士兵，視野缺一塊]]枕葉：視覺皮質和視野缺損
-- <span class="story-year" data-y="1953">1953</span>![卡哈爾手繪的海馬迴，1911](<https://commons.wikimedia.org/wiki/Special:FilePath/CajalHippocampus_(modified).png?width=640#f=50,50>)[[顳葉 Temporal Lobe|手術後，他再也記不住新的事]]顳葉：海馬迴、記憶和語言理解
+- <span class="story-year" data-y="1953">1953</span>![H.M.（亨利．莫萊森），60 歲](/static/covers/henry-molaison.webp#f=55,35)[[顳葉 Temporal Lobe|手術後，他再也記不住新的事]]顳葉：海馬迴、記憶和語言理解
 
 ### 人怎麼被情境改變
 

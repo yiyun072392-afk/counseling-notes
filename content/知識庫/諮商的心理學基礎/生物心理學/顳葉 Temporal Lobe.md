@@ -6,6 +6,11 @@ tags:
   - 大腦
   - 顳葉
   - 記憶
+cover: "/static/covers/henry-molaison.webp"
+coverFocus: "55,35"
+coverAlt: "H.M.（亨利．莫萊森），60 歲"
+coverCredit: "Jenni Ogden"
+coverLink: "https://www.psychologytoday.com/us/blog/trouble-in-mind/201201/hm-the-man-no-memory"
 ---
 
 ← [[神經系統]]　｜　[[大腦皮質 Cerebral Cortex|大腦皮質]]

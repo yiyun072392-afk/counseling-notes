@@ -4,7 +4,7 @@ import Base from "./Base.astro"
 import Explorer from "../components/Explorer.astro"
 import { loadSite } from "../lib/notes.js"
 
-const { title, description, slug, href, crumbs = [], date, minutes, headings = [], backlinks = [], searchable = true } = Astro.props
+const { title, description, slug, href, crumbs = [], date, minutes, headings = [], backlinks = [], searchable = true, cover = null, coverNav = "" } = Astro.props
 const { tree } = await loadSite()
 const fmt = (d) => `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`
 ---
@@ -21,22 +21,30 @@ const fmt = (d) => `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()
     </aside>
 
     <main class="center">
-      <nav class="breadcrumbs" aria-label="目前位置">
-        <a href="/">首頁</a>
-        {crumbs.map((c) => (
-          <>
-            <span aria-hidden="true">›</span>
-            <a href={c.href}>{c.label}</a>
-          </>
-        ))}
-      </nav>
-      <h1 class="article-title">{title}</h1>
-      {date && (
-        <p class="content-meta">
-          <time datetime={date.toISOString()}>{fmt(date)}</time>
-          {minutes && <span>　約 {minutes} 分鐘讀完</span>}
-        </p>
-      )}
+      <header class={cover ? "article-hero has-cover" : "article-hero"}>
+        {cover && (
+          <img class="article-hero-img" src={cover.src} alt={cover.alt} data-focus={cover.focus} fetchpriority="high" />
+        )}
+        <div class="article-hero-text">
+          <nav class="breadcrumbs" aria-label="目前位置">
+            <a href="/">首頁</a>
+            {crumbs.map((c) => (
+              <>
+                <span aria-hidden="true">›</span>
+                <a href={c.href}>{c.label}</a>
+              </>
+            ))}
+          </nav>
+          <h1 class="article-title">{title}</h1>
+          {date && (
+            <p class="content-meta">
+              <time datetime={date.toISOString()}>{fmt(date)}</time>
+              {minutes && <span>　約 {minutes} 分鐘讀完</span>}
+            </p>
+          )}
+          {coverNav && <div class="article-hero-nav" set:html={coverNav} />}
+        </div>
+      </header>
       <article class="markdown-rendered" data-pagefind-body={searchable ? "" : undefined}>
         <slot />
       </article>

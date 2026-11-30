@@ -6,6 +6,11 @@ tags:
   - 大腦
   - 枕葉
   - 視覺
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray722.png?width=1600"
+coverFocus: "50,22"
+coverAlt: "《格雷氏解剖學》的視覺路徑圖"
+coverCredit: "Henry Vandyke Carter"
+coverLink: "https://commons.wikimedia.org/wiki/File:Gray722.png"
 ---
 
 ← [[神經系統]]　｜　[[大腦皮質 Cerebral Cortex|大腦皮質]]

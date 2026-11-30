@@ -73,6 +73,10 @@ export async function loadSite() {
       aliases: [].concat(data.aliases ?? []).map(String),
       draft: data.draft === true || data.draft === "true",
       date: gitDate(path.join(CONTENT, rel)),
+      // 文章開頭的封面圖：圖片、重點位置、說明文字、作者和來源連結
+      cover: data.cover
+        ? { src: data.cover, focus: data.coverFocus ?? "50,50", alt: data.coverAlt ?? "", credit: data.coverCredit ?? "", link: data.coverLink ?? "" }
+        : null,
       body: content,
     }
   }).filter((n) => !n.draft)
@@ -98,6 +102,24 @@ export async function loadSite() {
   for (const n of notes) {
     const r = await renderMarkdown(n.body, { resolveNote, resolveAsset, toc: n.slug !== "index" })
     n.html = r.html
+    if (n.cover) {
+      // 開頭那行「← 上一篇｜下一篇」移到封面圖上，和標題放在一起
+      const m = n.html.match(/^<p>←[\s\S]*?<\/p>\n?/)
+      if (m) {
+        n.coverNav = m[0]
+        n.html = n.html.slice(m[0].length)
+      }
+      // 故事框最底下標註封面圖片來源：有作者就寫作者，作者名稱連到圖片來源
+      const { credit, link } = n.cover
+      if (credit) {
+        const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
+        const who = link ? `<a href="${esc(link)}" class="external" rel="noopener">${esc(credit)}</a>` : esc(credit)
+        const line = `<p class="cover-credit">封面圖片：${who}</p>\n`
+        const start = n.html.indexOf('data-callout="quote"')
+        const end = start < 0 ? -1 : n.html.indexOf("</div>\n</blockquote>", start)
+        if (end >= 0) n.html = n.html.slice(0, end) + line + n.html.slice(end)
+      }
+    }
     n.links = r.links.filter((s) => s !== n.slug)
     n.headings = r.headings
     n.tags = [...new Set([...n.tags, ...r.tags])]

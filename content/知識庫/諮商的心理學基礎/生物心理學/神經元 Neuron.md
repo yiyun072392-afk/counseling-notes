@@ -5,6 +5,11 @@ tags:
   - 神經
   - 神經元
   - 神經傳導物質
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/PurkinjeCell.jpg?width=1600"
+coverFocus: "50,35"
+coverAlt: "卡哈爾手繪的浦金氏細胞，1899"
+coverCredit: "Santiago Ramón y Cajal"
+coverLink: "https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg"
 ---
 
 ← [[神經系統]]

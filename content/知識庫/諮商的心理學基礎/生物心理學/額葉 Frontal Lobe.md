@@ -5,6 +5,11 @@ tags:
   - 大腦
   - 額葉
 description: 以費尼斯．蓋吉的鐵棍意外說明額葉：前額葉的執行功能、初級運動皮質與前運動皮質、布洛卡區，以及蓋吉後來的恢復。
+cover: "/static/covers/phineas-gage.webp"
+coverFocus: "50,28"
+coverAlt: "費尼斯．蓋吉與那根鐵棍的肖像照"
+coverCredit: "Jack and Beverly Wilgus 收藏"
+coverLink: "https://commons.wikimedia.org/wiki/File:Phineas_Gage_GageMillerPhoto2010-02-17_Unretouched_Color_Cropped.jpg"
 ---
 
 ← [[神經系統]]　｜　[[大腦皮質 Cerebral Cortex|大腦皮質]]

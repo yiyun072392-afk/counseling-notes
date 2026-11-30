@@ -4,6 +4,11 @@ description: 從《吉爾伽美什史詩》出發，介紹亞隆的四個終極�
 tags:
   - 存在主義
   - 諮商理論
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Hero_lion_Dur-Sharrukin_Louvre_AO19862.jpg?width=1600"
+coverFocus: "45,13"
+coverAlt: "亞述浮雕〈制伏獅子的英雄〉，常被認為是吉爾伽美什"
+coverCredit: "Wikimedia Commons"
+coverLink: "https://commons.wikimedia.org/wiki/File:Hero_lion_Dur-Sharrukin_Louvre_AO19862.jpg"
 ---
 
 > [!quote] 故事

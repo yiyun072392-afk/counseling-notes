@@ -10,6 +10,9 @@ tags:
   - 精神分析
   - 新佛洛伊德學派
   - 諮商理論
+cover: "/static/covers/karen-horney.webp"
+coverFocus: "45,48"
+coverAlt: "凱倫．荷妮，1952"
 ---
 
 ← [[精神分析 Psychoanalysis]]

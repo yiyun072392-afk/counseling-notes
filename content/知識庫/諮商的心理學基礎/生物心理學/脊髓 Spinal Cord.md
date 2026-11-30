@@ -4,6 +4,11 @@ description: 以古埃及艾德溫．史密斯紙草文稿的脊髓損傷病例�
 tags:
   - 神經
   - 脊髓
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Edwin_Smith_Papyrus_v2.jpg?width=1600"
+coverFocus: "50,50"
+coverAlt: "艾德溫．史密斯紙草"
+coverCredit: "Jeff Dahl"
+coverLink: "https://commons.wikimedia.org/wiki/File:Edwin_Smith_Papyrus_v2.jpg"
 ---
 
 ← [[神經系統]]

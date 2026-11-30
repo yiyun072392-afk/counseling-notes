@@ -6,6 +6,11 @@ tags:
   - 大腦
   - 頂葉
   - 半側忽略
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Brain_diagram_without_text.svg?width=1600"
+coverFocus: "65,35"
+coverAlt: "《格雷氏解剖學》的腦葉分區圖"
+coverCredit: "Mysid"
+coverLink: "https://commons.wikimedia.org/wiki/File:Brain_diagram_without_text.svg"
 ---
 
 ← [[神經系統]]　｜　[[大腦皮質 Cerebral Cortex|大腦皮質]]

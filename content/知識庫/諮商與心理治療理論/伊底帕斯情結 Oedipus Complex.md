@@ -9,6 +9,11 @@ tags:
   - 精神分析
   - 發展
   - 諮商理論
+cover: "/static/covers/sigmund-freud.webp"
+coverFocus: "45,28"
+coverAlt: "佛洛伊德，哈爾伯施塔特攝"
+coverCredit: "Max Halberstadt"
+coverLink: "https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg"
 ---
 
 ← [[精神分析 Psychoanalysis]]

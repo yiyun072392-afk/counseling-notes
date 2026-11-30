@@ -6,6 +6,11 @@ tags:
   - 自律神經
   - 交感神經
   - 副交感神經
+cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray848.png?width=1600"
+coverFocus: "50,40"
+coverAlt: "《格雷氏解剖學》的腹腔神經叢與腎上腺，1918"
+coverCredit: "Henry Vandyke Carter"
+coverLink: "https://commons.wikimedia.org/wiki/File:Gray848.png"
 ---
 
 ← [[神經系統]]
