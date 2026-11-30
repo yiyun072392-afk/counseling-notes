@@ -18,26 +18,18 @@ configuration:
       body: Huninn
       code: IBM Plex Mono
     colors:
-      lightMode:
-        light: "#f7f7fb"
-        lightgray: "#e3e3ef"
-        gray: "#686a88" # 說明文字用，對比度要 4.5:1 以上
-        darkgray: "#3b3d58"
-        dark: "#1e1f38"
-        secondary: "#5a52d5"
-        tertiary: "#8a80e6"
-        highlight: rgba(90, 82, 213, 0.08)
-        textHighlight: "#d9d4ff"
-      darkMode:
-        light: "#0b0b0e"
-        lightgray: "#26262e"
-        gray: "#8e8e9c" # 說明文字用，對比度要 4.5:1 以上
-        darkgray: "#d8d8e0"
-        dark: "#f4f4f7"
-        secondary: "#a9a3ff"
-        tertiary: "#c4bdff"
-        highlight: rgba(169, 163, 255, 0.1)
-        textHighlight: "#4b44a8"
+      # Kuripsy 配色：黑 60%／藍 30%／白 10%，只有深色，所以兩種模式用同一組
+      lightMode: &kuripsy
+        light: "#05060A"
+        lightgray: "#1C2236"
+        gray: "#8A91AB" # 說明文字用，在黑底上對比度 6:1
+        darkgray: "#C9CEDD"
+        dark: "#FFFFFF"
+        secondary: "#8EA2FF"
+        tertiary: "#B8C4FF"
+        highlight: rgba(31, 59, 255, 0.16)
+        textHighlight: "#1F3BFF66"
+      darkMode: *kuripsy
 plugins:
   - source: "@quartz-community/created-modified-date"
     enabled: true
@@ -205,6 +197,22 @@ plugins:
     layout:
       position: left
       priority: 40
+  # 改版：頁首導覽、首頁主視覺、首頁底部的複習與測驗卡片
+  - source: ./plugins/kuripsy-nav
+    enabled: true
+    layout:
+      position: header
+      priority: 1
+  - source: ./plugins/kuripsy-hero
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 1
+  - source: ./plugins/kuripsy-extras
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 7
   - source: ./plugins/home-cards
     enabled: true
     layout:
@@ -243,12 +251,12 @@ plugins:
       position: beforeBody
       priority: 30
   - source: "@quartz-community/page-title"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 10
   - source: "@quartz-community/darkmode"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 30
@@ -280,7 +288,7 @@ plugins:
     options:
       links:
         關於本站: /about
-        用 Quartz 製作: https://quartz.jzhao.xyz
+        Threads: https://www.threads.com/@kuripsy.space
     layout:
       position: footer
       priority: 50

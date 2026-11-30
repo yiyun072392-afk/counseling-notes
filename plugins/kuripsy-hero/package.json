@@ -1,0 +1,30 @@
+{
+  "name": "kuripsy-hero",
+  "version": "1.0.0",
+  "description": "首頁主視覺：大標、兩顆按鈕、今日故事",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./dist/index.js",
+    "./components": "./dist/components/index.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "quartz": {
+    "name": "kuripsy-hero",
+    "displayName": "KuripsyHero",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "KuripsyHero": {
+        "displayName": "KuripsyHero",
+        "defaultPosition": "beforeBody",
+        "defaultPriority": 1
+      }
+    }
+  }
+}

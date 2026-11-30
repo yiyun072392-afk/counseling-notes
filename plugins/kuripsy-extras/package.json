@@ -1,0 +1,30 @@
+{
+  "name": "kuripsy-extras",
+  "version": "1.0.0",
+  "description": "首頁底部的「複習」「測驗」卡片",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./dist/index.js",
+    "./components": "./dist/components/index.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "quartz": {
+    "name": "kuripsy-extras",
+    "displayName": "KuripsyExtras",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "KuripsyExtras": {
+        "displayName": "KuripsyExtras",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 7
+      }
+    }
+  }
+}

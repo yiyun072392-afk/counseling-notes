@@ -1,50 +1,47 @@
 import { h } from "preact"
 
-// 首頁「依分類瀏覽」：由基礎到應用分三層
-// 資料夾名稱要和 content/知識庫/ 底下的一致；順序改了，記得也改 quartz.config.yaml 裡 explorer 的 sortFn
+// 首頁「主線故事」：三大區塊，從心理學的基礎走到諮商室
+// 資料夾名稱要和 content/知識庫/ 底下的一致；#track-1～3 給頁首選單（plugins/kuripsy-nav）用
 const groups = [
   {
-    title: "心理學的基礎學科",
-    desc: "先認識人怎麼感受、思考和行動：從身體與大腦，到個人，再到身邊的人。",
+    title: "心理學的基礎",
     items: [
-      { folder: "諮商的心理學基礎/普通心理學", name: "普通心理學", desc: "心理學的入門地圖：歷史、學派、學習、記憶、動機與情緒。" },
-      { folder: "諮商的心理學基礎/生物心理學", name: "生物心理學", desc: "大腦、神經和荷爾蒙怎麼影響想法、情緒和行為，以及大腦受傷或生病時會出現哪些改變。" },
-      { folder: "諮商的心理學基礎/認知心理學", name: "認知心理學", desc: "人怎麼注意、記憶、思考和解決問題。" },
-      { folder: "諮商的心理學基礎/發展心理學", name: "發展心理學", desc: "人從出生到老，身心怎麼一路改變。" },
-      { folder: "諮商的心理學基礎/性格心理學", name: "性格心理學", desc: "為什麼每個人的個性不一樣，又要怎麼描述它。" },
-      { folder: "諮商的心理學基礎/社會心理學", name: "社會心理學", desc: "身邊的人和所在的情境，怎麼影響我們。" },
+      { folder: "諮商的心理學基礎/普通心理學", name: "普通心理學" },
+      { folder: "諮商的心理學基礎/生物心理學", name: "身體與大腦" },
+      { folder: "諮商的心理學基礎/認知心理學", name: "認知心理學" },
+      { folder: "心理學方法/心理統計", name: "心理統計" },
+      { folder: "心理學方法/心理實驗", name: "心理實驗" },
+      { folder: "心理學方法/心理測驗", name: "心理測驗" },
     ],
   },
   {
-    title: "心理學方法",
-    desc: "心理學怎麼「知道」上面這些事：做研究、算數字、編測驗。",
+    title: "個體與社會",
     items: [
-      { folder: "心理學方法/心理統計", name: "心理統計", desc: "用數字整理資料，判斷差異是不是巧合。" },
-      { folder: "心理學方法/心理實驗", name: "心理實驗", desc: "研究怎麼設計、怎麼進行、報告怎麼寫。" },
-      { folder: "心理學方法/心理測驗", name: "心理測驗", desc: "好的測驗要準又穩：信度、效度與題目分析。" },
+      { folder: "諮商的心理學基礎/發展心理學", name: "發展心理" },
+      { folder: "諮商的心理學基礎/性格心理學", name: "人格心理" },
+      { folder: "諮商的心理學基礎/社會心理學", name: "社會心理" },
+      { folder: "心理健康與變態心理學", name: "變態心理" },
     ],
   },
   {
-    title: "臨床與諮商的應用",
-    desc: "把前面學到的心理學，用來理解心理困擾、幫助個案。",
+    title: "諮商與心理治療",
     items: [
-      { folder: "心理健康與變態心理學", name: "心理健康與變態心理學", desc: "心理困擾怎麼形成、怎麼分類（DSM-5）。" },
-      { folder: "諮商與心理治療理論", name: "諮商與心理治療理論", desc: "精神分析、阿德勒、個人中心、存在主義、完形等學派。" },
-      { folder: "個案評估與心理衡鑑", name: "個案評估與心理衡鑑", desc: "怎麼理解一位個案：個案概念化、衡鑑工具與量表。" },
-      { folder: "團體諮商與心理治療", name: "團體諮商與心理治療", desc: "團體的理論、階段與療效因子。" },
-      { folder: "諮商與心理治療實務與專業倫理", name: "實務與專業倫理", desc: "助人歷程、倫理守則與倫理決策。" },
+      { folder: "個案評估與心理衡鑑", name: "診斷與衡鑑" },
+      { folder: "諮商與心理治療理論", name: "諮商與心理治療理論" },
+      { folder: "團體諮商與心理治療", name: "團體諮商" },
+      { folder: "諮商與心理治療實務與專業倫理", name: "實務與倫理" },
     ],
   },
 ]
 
-// 把分類區塊移到首頁故事卡片之後、「其他筆記」之前；沒有 JavaScript 時就留在頁面最下面
+// 把主線故事移到「故事牆」前面；沒有 JavaScript 時就留在頁面最下面
 const script = `
 document.addEventListener("nav", () => {
   const section = document.querySelector(".home-cards")
   const article = document.querySelector(".markdown-rendered")
   if (!section || !article) return
-  const target = [...article.querySelectorAll(":scope > h2")].find((h) => h.textContent.trim() === "其他筆記")
-  target ? article.insertBefore(section, target) : article.appendChild(section)
+  const target = article.querySelector(":scope > h2#故事牆")
+  target ? article.insertBefore(section, target) : article.prepend(section)
 })
 `
 
@@ -57,37 +54,28 @@ const HomeCards = ({ fileData, allFiles }) => {
       return slug.startsWith(`知識庫/${folder}/`) && !slug.endsWith("/index")
     }).length
 
-  const card = ({ folder, name, desc }) => {
+  const card = ({ folder, name }) => {
     const count = countIn(folder)
     const body = [
       h("span", { class: "home-card-title" }, name),
-      h("span", { class: "home-card-desc" }, desc),
-      h("span", { class: "home-card-count" }, count > 0 ? `${count} 篇筆記` : "還沒有筆記"),
+      h("span", { class: "home-card-count" }, count > 0 ? `${count} 篇` : "未開墾"),
     ]
     return count > 0
       ? h("a", { class: "home-card internal", href: `/知識庫/${folder}` }, body)
       : h("div", { class: "home-card is-empty" }, body)
   }
 
-  const group = ({ title, desc, items }, i) => {
-    const total = items.reduce((sum, item) => sum + countIn(item.folder), 0)
-    return h("div", { class: "home-group" }, [
+  const group = ({ title, items }, i) =>
+    h("div", { class: "home-group", id: `track-${i + 1}` }, [
       h("div", { class: "home-group-head" }, [
-        h("span", { class: "home-group-step" }, String(i + 1)),
-        h("div", {}, [
-          h("h3", { class: "home-group-title" }, [
-            title,
-            h("span", { class: "home-group-total" }, `${total} 篇`),
-          ]),
-          h("p", { class: "home-group-desc" }, desc),
-        ]),
+        h("span", { class: "home-group-step" }, String(i + 1).padStart(2, "0")),
+        h("h3", { class: "home-group-title" }, title),
       ]),
       h("div", { class: "home-cards-grid" }, items.map(card)),
     ])
-  }
 
-  return h("section", { class: "home-cards" }, [
-    h("h2", { class: "home-cards-heading" }, "依分類瀏覽"),
+  return h("section", { class: "home-cards", id: "main-line" }, [
+    h("h2", { class: "home-cards-heading" }, "主線故事"),
     ...groups.map(group),
   ])
 }

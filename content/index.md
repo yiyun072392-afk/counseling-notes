@@ -4,21 +4,17 @@ description: Kuripsy 故事心理學：用心理學史上的真實故事讀懂�
 seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商理論
 ---
 
-每篇筆記都從一段故事開始，點開卡片，就能讀到故事背後的大腦和理論。
+## 故事牆
 
-我把散在紙本、Google 文件和 Notion 的筆記搬到這裡，自己複習，也分享給大家。
+每篇筆記都從一段故事開始。想知道誰在寫、筆記怎麼寫成的，可以看[[about|關於本站]]。
 
-「關係圖譜」能看筆記之間怎麼串在一起，「隨機複習」能抽一篇舊筆記來讀。
-
-想知道誰在寫、筆記怎麼寫成的，可以看[[about|關於本站]]。
-
-## 從這裡開始
+### 從這裡開始
 
 - <span class="story-year" data-y="1848">1848</span>![哈洛畫的蓋吉頭骨，1868](<https://commons.wikimedia.org/wiki/Special:FilePath/Phineas_gage_-_1868_skull_diagram.jpg>)[[額葉 Frontal Lobe|一根鐵棍穿過工頭的頭]]額葉：計畫、控制衝動和說話
 - <span class="story-year" data-y="1953">1953</span>![卡哈爾手繪的海馬迴，1911](<https://commons.wikimedia.org/wiki/Special:FilePath/CajalHippocampus_(modified).png?width=640>)[[顳葉 Temporal Lobe|手術後，他再也記不住新的事]]顳葉：海馬迴、記憶和語言理解
 - <span class="story-year" data-y="1952">1952</span>![雷頓〈波瑟芬妮歸來〉，1891](<https://commons.wikimedia.org/wiki/Special:FilePath/Frederic_Leighton_-_The_Return_of_Persephone_(1891).jpg?width=640>)[[依附理論 Attachment Theory|兩歲女孩住院八天，媽媽不能陪]]依附理論：四種依附類型，和長大後的親密關係
 
-## 神經怎麼把命令送到全身
+### 神經怎麼把命令送到全身
 
 先看整個神經系統，再看神經元、脊髓，最後是通往肌肉和內臟的兩套周圍神經。
 
@@ -28,7 +24,7 @@ seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商�
 - <span class="story-year" data-y="1971">1971</span>![維薩里《人體的構造》，1543](<https://commons.wikimedia.org/wiki/Special:FilePath/Vesalius_Fabrica_p164.jpg?width=640>)[[軀體神經系統 Somatic Nervous System|十九歲那年，他感覺不到自己的身體]]軀體神經系統：本體感覺和隨意動作
 - <span class="story-year" data-y="2018">2018</span>![《格雷氏解剖學》的腹腔神經叢與腎上腺，1918](<https://commons.wikimedia.org/wiki/Special:FilePath/Gray848.png?width=640>)[[自律神經系統 Autonomic Nervous System|恐慌了十三年，原因在腎上腺]]自律神經系統：交感踩油門、副交感踩煞車，壓力來時誰先到
 
-## 大腦怎麼運作
+### 大腦怎麼運作
 
 由下往上讀：從腦幹一路往上到大腦皮質。
 
@@ -41,11 +37,11 @@ seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商�
 - <span class="story-year" data-y="1904">1904</span>![《格雷氏解剖學》的視覺路徑圖](<https://commons.wikimedia.org/wiki/Special:FilePath/Gray722.png?width=640>)[[枕葉 Occipital Lobe|後腦中彈的士兵，視野缺一塊]]枕葉：視覺皮質和視野缺損
 - <span class="story-year" data-y="1953">1953</span>![卡哈爾手繪的海馬迴，1911](<https://commons.wikimedia.org/wiki/Special:FilePath/CajalHippocampus_(modified).png?width=640>)[[顳葉 Temporal Lobe|手術後，他再也記不住新的事]]顳葉：海馬迴、記憶和語言理解
 
-## 人怎麼被情境改變
+### 人怎麼被情境改變
 
 - <span class="story-year" data-y="2004">2004</span>![華爾街，1867 年的版畫](<https://commons.wikimedia.org/wiki/Special:FilePath/Wall_street_1867.jpg?width=640>)[[社會心理學導論|同一個遊戲，換個名字就換了人性]]社會心理學：情境、識解和基本歸因謬誤
 
-## 精神分析和它的後繼者
+### 精神分析和它的後繼者
 
 從佛洛伊德開始，看後來的人怎麼延伸他、反駁他。
 
@@ -62,19 +58,19 @@ seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商�
 - <span class="story-year">芝加哥</span>![卡拉瓦喬〈納西瑟斯〉](<https://commons.wikimedia.org/wiki/Special:FilePath/Narcissus-Caravaggio_(1594-96)_edited.jpg?width=640>)[[自體心理學 Self Psychology|同一個人做兩次分析，結果完全不同]]自體心理學：鏡映、理想化和神入
 - <span class="story-year" data-y="1952">1952</span>![雷頓〈波瑟芬妮歸來〉，1891](<https://commons.wikimedia.org/wiki/Special:FilePath/Frederic_Leighton_-_The_Return_of_Persephone_(1891).jpg?width=640>)[[依附理論 Attachment Theory|兩歲女孩住院八天，媽媽不能陪]]依附理論：四種依附類型，和長大後的親密關係
 
-## 人怎麼面對死亡和意義
+### 人怎麼面對死亡和意義
 
 從一個怕死的國王開始，看存在主義怎麼回答人生躲不掉的問題。
 
 - <span class="story-year">神話</span>![亞述浮雕〈制伏獅子的英雄〉，常被認為是吉爾伽美什](<https://commons.wikimedia.org/wiki/Special:FilePath/Hero_lion_Dur-Sharrukin_Louvre_AO19862.jpg?width=640>)[[存在主義治療 Existential Therapy|國王第一次害怕死亡]]存在主義治療：死亡、自由、孤獨和無意義
 
-## 人怎麼回到此時此刻
+### 人怎麼回到此時此刻
 
 從一扇關上的門開始，看完形治療怎麼把人拉回當下的覺察。
 
 - <span class="story-year" data-y="1936">1936</span>![維也納貝格巷 19 號，佛洛伊德的住處與診所（C.Stadler/Bwag 攝，CC BY-SA 4.0）](<https://commons.wikimedia.org/wiki/Special:FilePath/Wien_-_Wohnhaus_Sigmund_Freuds.JPG?width=640>)[[完形治療 Gestalt Therapy|三分鐘後，那扇門關上]]完形治療：覺察、未竟事宜和空椅法
 
-## 人如何成為自己
+### 人如何成為自己
 
 為什麼原本想要治療孩子的母親，反過來請心理師治療自己？
 
