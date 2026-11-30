@@ -17,7 +17,7 @@ const KuripsyExtras = ({ fileData }) => {
   return h("section", { class: "k-extras" }, [
     h("div", { class: "k-card k-card-blue" }, [
       h("span", { class: "k-card-title" }, "複習"),
-      h("p", {}, "每篇文末都有兩題小測驗：第一題考這一節的核心，第二題考跨單元的連結。"),
+      h("p", {}, "每一節都有小測驗：第一題考這一節的重點，第二題把前面讀過的各節串起來考。"),
       h("button", { class: "random-note k-card-link", type: "button" }, "來一輪測驗 →"),
     ]),
     h("div", { class: "k-card" }, [
