@@ -1,0 +1,19 @@
+---
+// 所有標籤
+import Note from "../../layouts/Note.astro"
+import { loadSite } from "../../lib/notes.js"
+const { notes } = await loadSite()
+const tags = new Map()
+for (const n of notes) for (const t of n.tags) tags.set(t, (tags.get(t) ?? 0) + 1)
+const list = [...tags].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hant"))
+---
+
+<Note title="所有標籤" description="Kuripsy 故事心理學的所有標籤" slug="tags/index" href="/tags/" searchable={false}>
+  <ul class="tag-cloud">
+    {list.map(([t, c]) => (
+      <li>
+        <a class="tag-link" href={`/tags/${t.toLowerCase()}`}>#{t}</a> <span>{c}</span>
+      </li>
+    ))}
+  </ul>
+</Note>

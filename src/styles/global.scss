@@ -1,0 +1,1598 @@
+// Kuripsy 故事心理學：全站樣式
+// 配色：黑 60%／藍 30%／白 10%；只有深色
+
+:root {
+  --light: #05060a;
+  --lightgray: #1c2236;
+  --gray: #8a91ab; // 說明文字用，在黑底上對比度 6:1
+  --darkgray: #c9cedd;
+  --dark: #ffffff;
+  --secondary: #8ea2ff;
+  --tertiary: #b8c4ff;
+  --highlight: rgba(31, 59, 255, 0.16);
+  --textHighlight: #1f3bff66;
+  --radius: 10px;
+  --bodyFont: "Huninn", "Noto Sans TC", system-ui, sans-serif;
+  --headerFont: "Huninn", "Noto Sans TC", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--bodyFont);
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--darkgray);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--textHighlight);
+  color: var(--dark);
+}
+
+a {
+  color: var(--secondary);
+  text-decoration: none;
+  &:hover {
+    color: var(--tertiary);
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+button {
+  font: inherit;
+}
+
+// ── 版面 ─────────────────────────────
+.site {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.25rem max(4vw, 1rem) 0.5rem;
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1rem max(4vw, 1rem) 4rem;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 230px;
+  gap: 3rem;
+}
+
+.center {
+  min-width: 0;
+  max-width: 760px;
+  width: 100%;
+  justify-self: center;
+}
+
+.sidebar {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  font-size: 0.92rem;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 1100px) {
+  .page {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .sidebar.right {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .sidebar.left {
+    position: static;
+    max-height: none;
+    order: 2;
+  }
+  .center {
+    order: 1;
+  }
+}
+
+.home,
+.not-found {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 max(4vw, 1rem) 4rem;
+}
+
+.not-found {
+  padding-top: 4rem;
+}
+
+// ── 側邊選單 ─────────────────────────────
+.sidebar-search,
+.sidebar-random {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 0.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--gray);
+  cursor: pointer;
+  &:hover {
+    border-color: var(--secondary);
+    color: var(--dark);
+  }
+}
+
+.explorer-wrap {
+  margin-top: 1rem;
+  & > summary {
+    cursor: pointer;
+    color: var(--dark);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+}
+
+.explorer,
+.explorer-sub {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.explorer-sub {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--lightgray);
+  margin-left: 0.3rem;
+}
+
+.explorer li {
+  margin: 0.15rem 0;
+  line-height: 1.5;
+  a {
+    color: var(--darkgray);
+    &:hover {
+      color: var(--dark);
+    }
+    &.active {
+      color: var(--dark);
+      background: var(--highlight);
+      border-radius: 6px;
+      padding: 0.1rem 0.4rem;
+      margin-left: -0.4rem;
+    }
+  }
+}
+
+.explorer-folder > details > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.15rem 0;
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &::before {
+    content: "▸";
+    display: inline-block;
+    width: 1rem;
+    color: var(--gray);
+    transition: transform 0.15s;
+  }
+  a {
+    color: var(--dark);
+    font-weight: 600;
+  }
+}
+
+.explorer-folder > details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.toc,
+.backlinks {
+  margin-bottom: 2rem;
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    color: var(--dark);
+  }
+  ol,
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    margin: 0.3rem 0;
+    line-height: 1.5;
+  }
+  a {
+    color: var(--gray);
+    &:hover {
+      color: var(--dark);
+    }
+  }
+  .depth-3 {
+    padding-left: 0.9rem;
+    font-size: 0.9em;
+  }
+}
+
+// ── 文章 ─────────────────────────────
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--gray);
+  a {
+    color: var(--gray);
+    &:hover {
+      color: var(--dark);
+    }
+  }
+}
+
+.article-title {
+  margin: 0.6rem 0 0.4rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.25;
+}
+
+.content-meta {
+  margin: 0 0 2rem;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+.markdown-rendered {
+  h2,
+  h3,
+  h4 {
+    color: var(--dark);
+    line-height: 1.4;
+    scroll-margin-top: 1rem;
+  }
+  h2 {
+    margin: 3rem 0 1rem;
+    font-size: 1.6rem;
+  }
+  h3 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.25rem;
+  }
+  p {
+    margin: 0.8rem 0;
+  }
+  ul,
+  ol {
+    padding-left: 1.4rem;
+  }
+  li {
+    margin: 0.3rem 0;
+  }
+  strong {
+    color: var(--dark);
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--lightgray);
+    margin: 2.5rem 0;
+  }
+  a.internal {
+    color: var(--secondary);
+    border-bottom: 1px solid rgba(142, 162, 255, 0.35);
+    &:hover {
+      border-bottom-color: var(--secondary);
+    }
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+    display: block;
+    overflow-x: auto;
+  }
+  th,
+  td {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--lightgray);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    color: var(--dark);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  iframe {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    border-radius: var(--radius);
+  }
+  code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.9em;
+    background: var(--lightgray);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+  }
+  blockquote:not(.callout) {
+    margin: 1.5rem 0;
+    padding: 0.2rem 1.2rem;
+    border-left: 3px solid var(--secondary);
+    color: var(--darkgray);
+  }
+}
+
+// callout 的共用外框
+.callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid var(--lightgray);
+  & > .callout-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--secondary);
+  }
+  & > .callout-content > :first-child {
+    margin-top: 0.4rem;
+  }
+  & > .callout-content > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.callout[data-callout="quiz"] > .callout-title::before {
+  content: "✎";
+}
+
+// 資料夾頁、標籤頁的清單
+.folder-list {
+  list-style: none;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0;
+  li {
+    margin: 0;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    &:hover {
+      border-color: var(--secondary);
+    }
+    &.is-folder {
+      border-color: rgba(142, 162, 255, 0.4);
+    }
+  }
+  a {
+    color: var(--dark);
+    font-weight: 600;
+  }
+  p {
+    margin: 0.3rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--gray);
+  }
+}
+
+// ── 搜尋視窗 ─────────────────────────────
+.k-search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--darkgray);
+  cursor: pointer;
+  &:hover {
+    color: var(--dark);
+  }
+}
+
+.k-search {
+  width: min(720px, 94vw);
+  max-height: 80vh;
+  margin: 8vh auto auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: var(--k-panel);
+  color: var(--darkgray);
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.k-search-inner {
+  padding: 1.25rem;
+  --pagefind-ui-primary: #8ea2ff;
+  --pagefind-ui-text: #c9cedd;
+  --pagefind-ui-background: #0a0d1a;
+  --pagefind-ui-border: #1c2236;
+  --pagefind-ui-tag: #1c2236;
+  --pagefind-ui-border-radius: 10px;
+  --pagefind-ui-font: var(--bodyFont);
+}
+
+.k-search-close {
+  display: block;
+  margin: 1rem 0 0 auto;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 999px;
+  background: none;
+  color: var(--gray);
+  cursor: pointer;
+}
+
+// ── 頁尾 ─────────────────────────────
+.site-footer {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2.5rem max(4vw, 1rem) 3rem;
+  border-top: 1px solid var(--lightgray);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  a {
+    color: var(--darkgray);
+  }
+}
+
+.footer-copy {
+  margin: 0 0 0 auto;
+  font-size: 0.8rem;
+  color: var(--gray);
+}
+
+// ── 首頁 ──────────────────────────────
+
+body[data-slug="index"] {
+  // 首頁不需要「閱讀時間」
+  .content-meta {
+    display: none;
+  }
+
+  // 目錄裡的筆記列表排成卡片
+  .markdown-rendered > ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+
+    & > li {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--lightgray);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--gray);
+      transition: border-color 0.15s ease;
+
+      &:hover {
+        border-color: var(--secondary);
+      }
+
+      // 筆記名稱自成一行，說明放在下面
+      & > a {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-size: 1rem;
+        background: none;
+        padding: 0;
+        color: var(--dark);
+      }
+    }
+  }
+
+  .markdown-rendered > h2 {
+    margin-top: 2.5rem;
+  }
+
+  .markdown-rendered > h3 {
+    font-size: 1.05rem;
+    margin: 1.75rem 0 0.75rem;
+  }
+
+  .markdown-rendered > h4 {
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin: 1.25rem 0 0.6rem;
+  }
+}
+
+// 首頁的故事卡片：清單項目開頭有 <span class="story-year"> 就變成故事卡片
+// 整張卡片都能點；之後在項目裡加一張圖 ![](圖片網址)，就會變成淡淡的底圖
+body[data-slug="index"] .markdown-rendered > ul:has(> li > .story-year) {
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+
+  & > li {
+    position: relative;
+    overflow: hidden;
+    min-height: 7.5rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border-left: 4px solid var(--secondary);
+
+    & > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    // 故事標題
+    & > a {
+      position: static;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 0.45rem;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+    }
+
+    // 歷史照片當底圖
+    & > img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      object-fit: cover;
+      opacity: 0.16;
+      filter: grayscale(1) sepia(0.35);
+      pointer-events: none;
+    }
+  }
+}
+
+.story-year {
+  position: static !important;
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+
+  // 右下角放大的淡色年份
+  &[data-y]::after {
+    content: attr(data-y);
+    position: absolute;
+    right: 0.5rem;
+    bottom: -0.9rem;
+    z-index: 0;
+    font-size: 3.8rem;
+    letter-spacing: 0;
+    color: var(--secondary);
+    opacity: 0.09;
+    pointer-events: none;
+  }
+}
+
+// 分類卡片（由 plugins/home-cards 產生）：三層，由基礎到應用
+.home-cards {
+  margin: 2rem 0 3rem;
+}
+
+.home-group {
+  margin-top: 1.75rem;
+}
+
+.home-group-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+// 層級的編號：1 基礎、2 方法、3 應用
+.home-group-step {
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  line-height: 1.8rem;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--light);
+  font-size: 0.95rem;
+}
+
+.home-group-title {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--dark);
+}
+
+.home-group-total {
+  margin-left: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--gray);
+  font-weight: normal;
+}
+
+.home-group-desc {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--gray);
+}
+
+.home-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.6rem;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--lightgray);
+  border-top: 3px solid var(--secondary);
+  border-radius: var(--radius);
+  color: var(--darkgray);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+
+  &.internal {
+    background: var(--card);
+    padding: 0.85rem 1rem;
+    font-weight: normal;
+  }
+
+  &:hover:not(.is-empty) {
+    border-color: var(--secondary);
+  }
+
+  &.is-empty {
+    border-top-color: var(--lightgray);
+    opacity: 0.65;
+  }
+}
+
+.home-card-title {
+  font-size: 1rem;
+  color: var(--dark);
+}
+
+.home-card-desc {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--gray);
+  flex: 1;
+}
+
+.home-card-count {
+  align-self: flex-start;
+  margin-top: 0.2rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--secondary);
+  font-size: 0.78rem;
+
+  .is-empty & {
+    background: none;
+    color: var(--gray);
+    padding-left: 0;
+  }
+}
+
+// 小測驗：> [!quiz] 小測驗（互動部分由 plugins/quiz 產生）
+.callout[data-callout="quiz"] {
+  --color: var(--secondary);
+  --bg: var(--highlight);
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius);
+  background: var(--bg);
+
+  .quiz-q {
+    margin: 0.75rem 0 1.25rem;
+  }
+  .quiz-stem {
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .quiz-option {
+    text-align: left;
+    font: inherit;
+    color: var(--dark);
+    background: var(--light);
+    border: 1px solid var(--lightgray);
+    border-radius: var(--radius);
+    padding: 0.55rem 0.8rem;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    &:hover:not(:disabled) {
+      border-color: var(--secondary);
+    }
+    &:disabled {
+      cursor: default;
+    }
+    &.is-correct {
+      border: 2px solid #2e8b57;
+      background: rgba(46, 139, 87, 0.12);
+    }
+    &.is-wrong {
+      border: 2px solid #c0392b;
+      background: rgba(192, 57, 43, 0.12);
+    }
+  }
+  .quiz-feedback p {
+    margin: 0.4rem 0 0;
+    font-size: 0.95em;
+  }
+  .quiz-verdict.ok {
+    color: #2e8b57;
+    font-weight: 600;
+  }
+  .quiz-verdict.ng {
+    color: #c0392b;
+    font-weight: 600;
+  }
+  .quiz-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--lightgray);
+    padding-top: 0.6rem;
+  }
+  .quiz-score {
+    margin: 0;
+    color: var(--darkgray);
+  }
+  .quiz-reset {
+    font: inherit;
+    color: var(--secondary);
+    background: none;
+    border: 1px solid var(--secondary);
+    border-radius: var(--radius);
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+  }
+}
+
+// 故事區塊（> [!quote] 故事）：段落之間的距離縮短
+.callout[data-callout="quote"] > .callout-content p {
+  margin: 0.3rem 0;
+}
+
+// 故事後面的目錄（plugins/story-toc）
+.story-toc {
+  margin: 1.2rem 0 1.6rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius);
+  background: var(--card);
+  & > summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--secondary);
+  }
+  ol {
+    margin: 0.4rem 0 0.2rem;
+    padding-left: 1.3rem;
+    line-height: 1.5;
+  }
+  ol ol {
+    margin: 0.1rem 0 0.3rem;
+    font-size: 0.92em;
+  }
+  li {
+    margin: 0.15rem 0;
+  }
+  a.internal {
+    background-color: transparent;
+    padding: 0;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// 2026-11 改版：黑 60%／藍 30%／白 10%、饅頭黑體大標、頁首下拉選單
+// 顏色本身在 quartz.config.yaml；這裡只放版面和元件
+// ══════════════════════════════════════════════════════════════
+
+// 饅頭黑體 Mantou Sans（SIL OFL 1.1）：只用在展示型的大標
+@font-face {
+  font-family: "Mantou Sans";
+  src: url("/static/fonts/MantouSans-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --k-blue: #1f3bff;
+  --k-blue-deep: #0b1c8c;
+  --k-panel: #0a0d1a;
+  --k-line: rgba(255, 255, 255, 0.09);
+  --k-display: "Mantou Sans", var(--headerFont);
+  --card: var(--k-panel);
+}
+
+html {
+  background: var(--light);
+}
+// body 要透明，下面的背景層（z-index: -1）才不會被蓋住
+body {
+  background: transparent;
+}
+
+// 背景的兩團藍光
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  width: 760px;
+  height: 760px;
+  top: -260px;
+  right: -220px;
+  background: var(--k-blue);
+  filter: blur(150px);
+  opacity: 0.4;
+}
+body::after {
+  width: 520px;
+  height: 520px;
+  bottom: -200px;
+  left: -240px;
+  background: var(--k-blue-deep);
+  filter: blur(140px);
+  opacity: 0.55;
+}
+
+// 文章大標用饅頭黑體；饅頭只有一種字重，不讓瀏覽器假加粗
+.article-title,
+.k-hero-title,
+.home-cards-heading,
+.home-group-title,
+body[data-slug="index"] .markdown-rendered > h2,
+.k-card-title,
+.k-today-title,
+.k-brand-name {
+  font-family: var(--k-display);
+  font-weight: 400;
+  color: var(--dark);
+}
+
+h2,
+h3,
+h4 {
+  color: var(--dark);
+}
+
+// ── 頁首 ──────────────────────────────
+
+
+.k-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.k-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: none !important;
+  padding: 0 !important;
+  color: var(--dark) !important;
+  text-decoration: none;
+
+  img {
+    display: block;
+    margin: 0;
+  }
+}
+
+.k-brand-name {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.k-menus {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.k-menu {
+  position: relative;
+}
+
+.k-menu-btn,
+.k-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 0;
+  background: none !important;
+  color: var(--darkgray);
+  font-family: var(--bodyFont);
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.k-menu-btn:hover,
+.k-menu-link:hover,
+.k-menu.open .k-menu-btn {
+  color: var(--dark);
+}
+
+.k-drop {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 13rem;
+  padding: 0.5rem;
+  border-radius: 14px;
+  background: var(--k-panel);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.k-menu:hover .k-drop,
+.k-menu:focus-within .k-drop,
+.k-menu.open .k-drop {
+  display: flex;
+  flex-direction: column;
+}
+
+.k-drop-item {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-radius: 10px;
+  background: none !important;
+  color: var(--dark) !important;
+  font-family: var(--bodyFont);
+  font-size: 0.98rem;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--highlight) !important;
+  }
+
+  &.is-soon {
+    color: var(--gray) !important;
+    cursor: default;
+    &:hover {
+      background: none !important;
+    }
+  }
+}
+
+// 下拉選單裡的「隨機複習」按鈕，不套用側邊欄按鈕的樣式
+.k-drop .random-note.k-drop-item {
+  justify-content: flex-start;
+  font-size: 0.98rem;
+  &::before {
+    content: none;
+  }
+}
+
+// ── 首頁主視覺 ──────────────────────────────
+.k-hero {
+  padding: clamp(2.5rem, 7vw, 5rem) 0 1rem;
+}
+
+.k-eyebrow {
+  margin: 0 0 1.25rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  color: #6f86ff;
+}
+
+.k-hero-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+  line-height: 1.25;
+}
+
+.k-hero-big {
+  display: block;
+  font-size: clamp(4rem, 11vw, 8.5rem);
+  line-height: 1.05;
+}
+
+.k-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.k-btn,
+.k-hero .random-note.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: var(--dark);
+  font-family: var(--bodyFont);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+
+  &::before {
+    content: none;
+  }
+  &:hover {
+    border-color: var(--dark);
+    background: transparent;
+  }
+}
+
+.k-btn-primary {
+  background: var(--k-blue) !important;
+  border-color: var(--k-blue);
+  color: #fff !important;
+  &:hover {
+    background: #3552ff !important;
+    border-color: #3552ff;
+  }
+}
+
+// 今日故事
+.k-today {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  min-height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--k-panel) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 !important;
+  color: var(--darkgray) !important;
+  text-decoration: none;
+}
+
+.k-today-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 2.25rem;
+  max-width: 34rem;
+}
+
+.k-today-label {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: #6f86ff;
+}
+
+.k-today-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  line-height: 1.3;
+}
+
+.k-today-quote {
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+.k-today-link {
+  color: var(--secondary);
+}
+
+.k-today-fig {
+  position: relative;
+  flex: none;
+  width: min(520px, 48%);
+  margin: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background: var(--k-blue);
+    filter: blur(90px);
+    opacity: 0.35;
+  }
+
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 520px;
+    margin: 0;
+    object-fit: cover;
+  }
+
+  // 沒有預先處理成藍色的照片，用濾鏡把它染成網站的藍並淡出邊緣
+  &.is-tint img {
+    filter: grayscale(1) sepia(1) hue-rotate(185deg) saturate(3) brightness(0.75);
+    mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  }
+
+  figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--gray);
+  }
+}
+
+@media (max-width: 800px) {
+  .k-today {
+    flex-direction: column-reverse;
+    min-height: 0;
+  }
+  .k-today-fig {
+    width: 100%;
+    height: 300px;
+  }
+  .k-today-text {
+    padding: 1.5rem;
+  }
+}
+
+// ── 主線故事（plugins/home-cards）──────────────────
+body[data-slug="index"] .home-cards {
+  margin: 4.5rem 0 1rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 20px;
+  background: var(--k-panel);
+  border: 1px solid var(--k-line);
+}
+
+.home-cards-heading {
+  margin: 0 0 1.5rem !important;
+  font-size: 2.4rem;
+}
+
+.home-group {
+  margin-top: 1.75rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.home-group-head {
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.home-group-step {
+  width: auto;
+  height: auto;
+  line-height: 1;
+  background: none;
+  border-radius: 0;
+  font-family: var(--k-display);
+  font-size: 1.8rem;
+  color: #6f86ff;
+}
+
+.home-group-title {
+  font-size: 2rem;
+}
+
+.home-cards-grid {
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.6rem;
+}
+
+.home-card,
+.home-card.internal {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+
+  &:hover:not(.is-empty) {
+    border-color: var(--secondary);
+    background: var(--highlight);
+  }
+
+  &.is-empty {
+    border: 1px dashed #3b4a8c;
+    opacity: 1;
+  }
+}
+
+.home-card-title {
+  font-size: 1.05rem;
+  color: var(--dark);
+  .is-empty & {
+    color: var(--gray);
+  }
+}
+
+.home-card-count {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--secondary);
+  font-size: 0.82rem;
+  white-space: nowrap;
+
+  .is-empty & {
+    color: #4f5675;
+  }
+}
+
+// ── 故事牆 ──────────────────────────────
+body[data-slug="index"] .markdown-rendered {
+  & > h2 {
+    margin-top: 4rem;
+    font-size: 2.4rem;
+  }
+
+  & > h3 {
+    margin: 2.5rem 0 0.4rem;
+    font-size: 1.25rem;
+    color: var(--dark);
+  }
+
+  & > p {
+    color: var(--gray);
+  }
+}
+
+body[data-slug="index"] .markdown-rendered > ul:has(> li > .story-year) {
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+
+  & > li {
+    min-height: 0;
+    padding: 170px 1.25rem 1.25rem;
+    border: 1px solid var(--k-line);
+    border-left: 1px solid var(--k-line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--darkgray);
+
+    &:hover {
+      border-color: var(--secondary);
+    }
+
+    & > a {
+      color: var(--dark);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    // 歷史照片放在卡片上半部，統一染成深藍
+    & > img {
+      inset: 0 0 auto 0;
+      height: 150px;
+      opacity: 0.9;
+      filter: grayscale(1) sepia(1) hue-rotate(185deg) saturate(2.4) brightness(0.62);
+    }
+
+    // 年份變成照片左下角的藍色標籤
+    & > .story-year {
+      position: absolute !important;
+      top: 118px;
+      left: 1rem;
+      z-index: 2;
+      margin: 0;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: var(--k-blue);
+      color: #fff;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+
+      &::after {
+        content: none !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  body[data-slug="index"] .markdown-rendered > ul:has(> li > .story-year) > li {
+    padding: 150px 1rem 1rem;
+    & > img {
+      height: 130px;
+    }
+    & > .story-year {
+      top: 100px;
+    }
+  }
+}
+
+// ── 複習／測驗卡片（plugins/kuripsy-extras）──────────────
+.k-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 4rem 0 1rem;
+}
+
+.k-card {
+  flex: 1 1 18rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border-radius: 20px;
+  border: 1px solid var(--k-line);
+  background: rgba(255, 255, 255, 0.03);
+
+  p {
+    margin: 0;
+    color: var(--darkgray);
+  }
+}
+
+.k-card-blue {
+  background: var(--k-blue);
+  border-color: var(--k-blue);
+
+  p {
+    color: #dde3ff;
+  }
+}
+
+.k-card-title {
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.k-card-link,
+.k-extras .random-note.k-card-link {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-family: var(--bodyFont);
+  font-size: 0.98rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  &::before {
+    content: none;
+  }
+  &:hover {
+    background: none;
+    text-decoration: underline;
+  }
+}
+
+.k-soon {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+// ── 文章裡的故事區塊與連結 ─────────────────────────
+.callout[data-callout="quote"] {
+  background: var(--k-panel);
+  border: 1px solid rgba(31, 59, 255, 0.6);
+  border-radius: 14px;
+}
+
+a.internal {
+  background-color: transparent;
+}
+
+// ── 頁尾：Threads 只顯示標誌 ─────────────────────
+.footer-links a.threads {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0;
+  vertical-align: middle;
+
+  &::before {
+    content: "";
+    width: 18px;
+    height: 20px;
+    background: url("/static/threads-logo-white.svg") center / contain no-repeat;
+  }
+}
+
+// 手機：選單一行放不下時，讓選單換到標誌下面
+@media (max-width: 800px) {
+  .k-nav {
+    justify-content: center;
+  }
+  .k-menu-btn,
+  .k-menu-link {
+    padding: 0 0.6rem;
+    font-size: 0.95rem;
+  }
+  .k-drop {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+// 首頁不需要「本文目錄」
+body[data-slug="index"] .story-toc {
+  display: none;
+}
+
+// 首頁主視覺的藍色波浪：上藍下黑，往下漸漸融進黑色背景
+body[data-slug="index"]::before {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: auto;
+  height: 1250px;
+  border-radius: 0;
+  filter: none;
+  opacity: 1;
+  background:
+    url("/static/kuripsy-wave.svg") center 62% / cover no-repeat,
+    linear-gradient(180deg, #1430c8 0%, #0b1c8c 38%, #071040 68%, var(--light) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+}
+body[data-slug="index"]::after {
+  content: none;
+}
+
+// 藍底上的眉標和按鈕要更亮一點
+body[data-slug="index"] .k-eyebrow {
+  color: #c9d3ff;
+}
+body[data-slug="index"] .k-btn-primary {
+  background: #fff !important;
+  border-color: #fff;
+  color: var(--k-blue) !important;
+  &:hover {
+    background: #dfe5ff !important;
+    border-color: #dfe5ff;
+  }
+}
+body[data-slug="index"] .k-hero .random-note.k-btn {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+// 今日故事卡片在波浪上，加一點模糊讓字好讀
+.k-today {
+  background: rgba(10, 13, 26, 0.82) !important;
+  backdrop-filter: blur(12px);
+}
+
+// 標籤
+a.tag-link {
+  display: inline-block;
+  padding: 0 0.55rem;
+  margin: 0.1rem 0;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--secondary);
+  font-size: 0.85em;
+}
+
+.tag-cloud {
+  list-style: none;
+  padding: 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  span {
+    color: var(--gray);
+    font-size: 0.8rem;
+  }
+}
+
+// 搜尋結果的關鍵字標示
+.k-search mark {
+  background: var(--textHighlight);
+  color: var(--dark);
+  border-radius: 3px;
+}
+
+// 故事卡片的標題不需要底線
+body[data-slug="index"] .markdown-rendered > ul > li > a.internal {
+  border-bottom: 0;
+}

@@ -1,0 +1,100 @@
+---
+// 文章頁、資料夾頁，以及舊網址和別名的轉址頁
+import Note from "../layouts/Note.astro"
+import { loadSite, slugify, shortName } from "../lib/notes.js"
+
+export async function getStaticPaths() {
+  const { notes, tree } = await loadSite()
+  const paths = []
+  const taken = new Set(notes.map((n) => n.slug))
+
+  const folders = []
+  const collect = (node, trail) => {
+    for (const f of node.children) {
+      const t = [...trail, { label: f.label, href: f.href }]
+      folders.push({ node: f, trail: t })
+      collect(f, t)
+    }
+  }
+  collect(tree, [])
+  const trailOf = (dir) => folders.find((f) => f.node.path === dir)?.trail ?? []
+
+  for (const n of notes) {
+    if (n.slug === "index" || n.isFolderIndex) continue
+    paths.push({ params: { slug: n.slug }, props: { kind: "note", note: n, crumbs: trailOf(n.dir) } })
+  }
+  for (const { node, trail } of folders) {
+    const slug = slugify(node.path)
+    taken.add(slug)
+    paths.push({ params: { slug }, props: { kind: "folder", node, crumbs: trail.slice(0, -1) } })
+  }
+
+  // 轉址：別名（aliases）和 Quartz 時期留下的大寫網址，都導向正式網址
+  const redirect = (from, to) => {
+    if (!from || taken.has(from)) return
+    taken.add(from)
+    paths.push({ params: { slug: from }, props: { kind: "redirect", to } })
+  }
+  for (const n of notes) {
+    const upper = n.rel.replace(/\.md$/, "").split("/").map((s) => s.trim().replace(/\s+/g, "-")).join("/")
+    if (upper !== n.slug) redirect(upper, n.href)
+    for (const a of n.aliases) redirect(slugify(a), n.href)
+  }
+  return paths
+}
+
+const { kind, note, node, crumbs, to } = Astro.props
+const folderItems = kind === "folder" ? [...node.children.map((c) => ({ href: c.href, title: c.label, description: c.index?.description ?? `${c.count} 篇筆記`, folder: true })), ...node.files.map((n) => ({ href: n.href, title: shortName(n.title), description: n.description }))] : []
+---
+
+{
+  kind === "redirect" ? (
+    <html lang="zh-TW">
+      <head>
+        <meta charset="utf-8" />
+        <title>轉址中…</title>
+        <link rel="canonical" href={new URL(to, "https://kuripsy.space").href} />
+        <meta name="robots" content="noindex" />
+        <meta http-equiv="refresh" content={`0; url=${to}`} />
+      </head>
+      <body>
+        <a href={to}>前往新網址</a>
+      </body>
+    </html>
+  ) : kind === "note" ? (
+    <Note
+      title={note.title}
+      description={note.description}
+      slug={note.slug}
+      href={note.href}
+      crumbs={crumbs}
+      date={note.date}
+      minutes={note.minutes}
+      headings={note.headings}
+      backlinks={note.backlinks}
+    >
+      <Fragment set:html={note.html} />
+    </Note>
+  ) : (
+    <Note
+      title={node.label}
+      description={node.index?.description ?? `${node.label}：${node.count} 篇筆記`}
+      slug={slugify(node.path) + "/index"}
+      href={node.href}
+      crumbs={crumbs}
+      headings={node.index?.headings ?? []}
+      backlinks={node.index?.backlinks ?? []}
+      searchable={!!node.index}
+    >
+      {node.index && <Fragment set:html={node.index.html} />}
+      <ul class="folder-list">
+        {folderItems.map((it) => (
+          <li class={it.folder ? "is-folder" : ""}>
+            <a href={it.href}>{it.title}</a>
+            {it.description && <p>{it.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </Note>
+  )
+}

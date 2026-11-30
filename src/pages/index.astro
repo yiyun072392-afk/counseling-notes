@@ -1,0 +1,31 @@
+---
+// 首頁：主視覺、主線故事、故事牆（content/index.md）、複習與測驗
+import Base from "../layouts/Base.astro"
+import Hero from "../components/Hero.astro"
+import MainLine from "../components/MainLine.astro"
+import Extras from "../components/Extras.astro"
+import { loadSite } from "../lib/notes.js"
+
+const { notes, bySlug } = await loadSite()
+const home = bySlug.get("index")
+// 主線故事放在「故事牆」前面，複習與測驗放在「其他筆記」前面
+const html = home.html
+const wall = html.indexOf('<h2 id="故事牆">')
+const other = html.indexOf('<h2 id="其他筆記">')
+const before = wall < 0 ? "" : html.slice(0, wall)
+const middle = html.slice(wall < 0 ? 0 : wall, other < 0 ? html.length : other)
+const after = other < 0 ? "" : html.slice(other)
+---
+
+<Base title={home.title} description={home.description} slug="index" href="/">
+  <main class="home">
+    <Hero notes={notes} />
+    <div class="markdown-rendered">
+      <Fragment set:html={before} />
+      <MainLine notes={notes} />
+      <Fragment set:html={middle} />
+      <Extras />
+      <Fragment set:html={after} />
+    </div>
+  </main>
+</Base>

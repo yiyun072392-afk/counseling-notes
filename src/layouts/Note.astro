@@ -1,0 +1,75 @@
+---
+// 文章頁和資料夾頁：左邊是側邊選單，中間是內文，右邊是本頁目錄和反向連結
+import Base from "./Base.astro"
+import Explorer from "../components/Explorer.astro"
+import { loadSite } from "../lib/notes.js"
+
+const { title, description, slug, href, crumbs = [], date, minutes, headings = [], backlinks = [], searchable = true } = Astro.props
+const { tree } = await loadSite()
+const fmt = (d) => `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`
+---
+
+<Base title={title} description={description} slug={slug} href={href}>
+  <div class="page">
+    <aside class="sidebar left">
+      <button class="sidebar-search" type="button" data-search-open>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        搜尋筆記
+      </button>
+      <button class="random-note sidebar-random" type="button">隨機複習一篇</button>
+      <details class="explorer-wrap" open>
+        <summary>所有筆記</summary>
+        <Explorer node={tree} current={href} />
+      </details>
+    </aside>
+
+    <main class="center">
+      <nav class="breadcrumbs" aria-label="目前位置">
+        <a href="/">首頁</a>
+        {crumbs.map((c) => (
+          <>
+            <span aria-hidden="true">›</span>
+            <a href={c.href}>{c.label}</a>
+          </>
+        ))}
+      </nav>
+      <h1 class="article-title">{title}</h1>
+      {date && (
+        <p class="content-meta">
+          <time datetime={date.toISOString()}>{fmt(date)}</time>
+          {minutes && <span>　約 {minutes} 分鐘讀完</span>}
+        </p>
+      )}
+      <article class="markdown-rendered" data-pagefind-body={searchable ? "" : undefined}>
+        <slot />
+      </article>
+    </main>
+
+    <aside class="sidebar right">
+      {headings.length > 0 && (
+        <nav class="toc" aria-label="本頁目錄">
+          <h3>本頁目錄</h3>
+          <ol>
+            {headings.map((h) => (
+              <li class={`depth-${h.depth}`}>
+                <a href={`#${h.id}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {backlinks.filter((b) => b.slug !== "index").length > 0 && (
+        <nav class="backlinks" aria-label="反向連結">
+          <h3>連到這一頁的筆記</h3>
+          <ul>
+            {backlinks.filter((b) => b.slug !== "index").map((b) => (
+              <li>
+                <a href={b.href}>{b.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </aside>
+  </div>
+</Base>

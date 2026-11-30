@@ -1,0 +1,60 @@
+---
+// 首頁主視覺：大標、兩顆按鈕、今日故事
+// 今日故事依序找下面的文章，用第一篇已經上線的；要換故事，改這個清單就好
+const { notes } = Astro.props
+const featured = [
+  {
+    match: "感覺閾限",
+    label: "感覺與知覺",
+    title: "凝視太陽的心理學家",
+    quote: "心理世界和物理世界能不能統一？",
+    name: "感覺閾限",
+    img: "/static/fechner-blue.webp",
+    caption: "古斯塔夫．費希納 Gustav Fechner",
+  },
+  {
+    match: "額葉-frontal-lobe",
+    label: "生物心理學",
+    title: "一根鐵棍穿過工頭的頭",
+    quote: "1848 年，他在工地意外中活了下來，身邊的人卻說他不再是原來的他。",
+    name: "額葉",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Phineas_gage_-_1868_skull_diagram.jpg?width=900",
+    caption: "哈洛畫的蓋吉頭骨，1868",
+    tint: true,
+  },
+]
+let story = null
+let file = null
+for (const s of featured) {
+  file = notes.find((n) => n.slug.startsWith("知識庫/") && n.slug.includes(s.match.toLowerCase()))
+  if (file) {
+    story = s
+    break
+  }
+}
+---
+
+<section class="k-hero">
+  <p class="k-eyebrow">KURIPSY · STORY PSYCHOLOGY</p>
+  <h1 class="k-hero-title"><span class="k-hero-big">故事，</span>是我們從渾沌的生活中，<br />萃取意義的途徑。</h1>
+  <div class="k-actions">
+    <a class="k-btn k-btn-primary" href="#main-line">閱讀主線故事</a>
+    <button class="random-note k-btn" type="button">隨機閱讀</button>
+  </div>
+  {
+    story && (
+      <a class="k-today" href={file.href}>
+        <div class="k-today-text">
+          <span class="k-today-label">今日故事 · {story.label}</span>
+          <span class="k-today-title">{story.title}</span>
+          <span class="k-today-quote">{story.quote}</span>
+          <span class="k-today-link">閱讀「{story.name}」</span>
+        </div>
+        <figure class={"k-today-fig" + (story.tint ? " is-tint" : "")}>
+          <img src={story.img} alt={story.caption} />
+          <figcaption>{story.caption}</figcaption>
+        </figure>
+      </a>
+    )
+  }
+</section>

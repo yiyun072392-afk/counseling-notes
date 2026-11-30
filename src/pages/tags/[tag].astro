@@ -1,0 +1,24 @@
+---
+// 標籤頁：列出有這個標籤的筆記（網址沿用 /tags/標籤）
+import Note from "../../layouts/Note.astro"
+import { loadSite, shortName } from "../../lib/notes.js"
+
+export async function getStaticPaths() {
+  const { notes } = await loadSite()
+  const tags = new Map()
+  for (const n of notes) for (const t of n.tags) tags.set(t, [...(tags.get(t) ?? []), n])
+  return [...tags].map(([tag, list]) => ({ params: { tag: tag.toLowerCase().replace(/\s+/g, "-") }, props: { tag, list } }))
+}
+const { tag, list } = Astro.props
+---
+
+<Note title={`標籤：${tag}`} description={`有「${tag}」標籤的筆記`} slug={`tags/${tag}`} href={`/tags/${tag}`} searchable={false}>
+  <ul class="folder-list">
+    {list.map((n) => (
+      <li>
+        <a href={n.href}>{shortName(n.title)}</a>
+        {n.description && <p>{n.description}</p>}
+      </li>
+    ))}
+  </ul>
+</Note>

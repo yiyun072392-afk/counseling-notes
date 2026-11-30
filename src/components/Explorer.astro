@@ -1,0 +1,34 @@
+---
+// 側邊選單：資料夾樹；目前所在的資料夾自動展開，目前的頁面標上 active
+import { shortName } from "../lib/notes.js"
+const { node, current = "", depth = 0 } = Astro.props
+---
+
+<ul class={depth === 0 ? "explorer" : "explorer-sub"}>
+  {
+    node.children.map((f) => {
+      const open = current.startsWith(f.href) || depth === 0
+      return (
+        <li class="explorer-folder">
+          <details open={open}>
+            <summary>
+              <a href={f.href} class={current === f.href ? "active" : ""}>
+                {f.label}
+              </a>
+            </summary>
+            <Astro.self node={f} current={current} depth={depth + 1} />
+          </details>
+        </li>
+      )
+    })
+  }
+  {
+    node.files.map((n) => (
+      <li>
+        <a href={n.href} class={current === n.href ? "active" : ""}>
+          {shortName(n.title)}
+        </a>
+      </li>
+    ))
+  }
+</ul>
