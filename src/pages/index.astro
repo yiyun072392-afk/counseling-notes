@@ -9,8 +9,9 @@ import { loadSite } from "../lib/notes.js"
 const { notes, bySlug } = await loadSite()
 const home = bySlug.get("index")
 // 主線故事放在「故事牆」前面，複習與測驗放在「其他筆記」前面
-// 故事卡片的圖片網址結尾加「#y=數字」，決定裁切時保留圖片的哪個高度（0 = 最上面，100 = 最下面，預設 50 置中）
-const html = home.html.replace(/(<img\b[^>]*?)src="([^"#]*)#y=(\d+)"/g, '$1src="$2" style="object-position: 50% $3%"')
+// 故事卡片的圖片網址結尾加「#f=x,y」：標出圖片重點（臉、人物）在哪裡，單位是百分比
+// x：0 最左、100 最右；y：0 最上、100 最下。卡片會自動把這個點放在畫面中間（見 public/static/js/site.js）
+const html = home.html.replace(/(<img\b[^>]*?)src="([^"#]*)#f=(\d+),(\d+)"/g, '$1src="$2" data-focus="$3,$4"')
 const wall = html.indexOf('<h2 id="故事牆">')
 const other = html.indexOf('<h2 id="其他筆記">')
 const before = wall < 0 ? "" : html.slice(0, wall)

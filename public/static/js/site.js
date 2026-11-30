@@ -189,3 +189,32 @@
     render()
   })
 })()
+
+// 故事卡片的照片：依 data-focus="x,y"（重點在圖片的百分比位置）裁切，
+// 讓重點盡量落在卡片畫面的正中間；卡片大小變了就重算
+;(() => {
+  const imgs = [...document.querySelectorAll("img[data-focus]")]
+  if (!imgs.length) return
+  const place = (img) => {
+    const w = img.clientWidth
+    const h = img.clientHeight
+    const iw = img.naturalWidth
+    const ih = img.naturalHeight
+    if (!w || !h || !iw || !ih) return
+    const [fx, fy] = img.dataset.focus.split(",").map((n) => Number(n) / 100)
+    const s = Math.max(w / iw, h / ih)
+    const dw = iw * s
+    const dh = ih * s
+    const x = Math.min(Math.max(fx * dw - w / 2, 0), dw - w)
+    const y = Math.min(Math.max(fy * dh - h / 2, 0), dh - h)
+    img.style.objectPosition = `${-x}px ${-y}px`
+  }
+  const all = () => imgs.forEach(place)
+  imgs.forEach((img) => (img.complete ? place(img) : img.addEventListener("load", () => place(img))))
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver((es) => es.forEach((e) => place(e.target)))
+    imgs.forEach((img) => ro.observe(img))
+  } else {
+    addEventListener("resize", all)
+  }
+})()
