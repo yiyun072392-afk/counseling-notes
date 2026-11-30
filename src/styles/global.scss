@@ -13,7 +13,7 @@
   --textHighlight: #1f3bff66;
   --radius: 10px;
   --bodyFont: "Huninn", "Noto Sans TC", system-ui, sans-serif;
-  --headerFont: "Huninn", "Noto Sans TC", system-ui, sans-serif;
+  --headerFont: "Noto Sans TC", system-ui, sans-serif;
   color-scheme: dark;
 }
 
@@ -23,10 +23,15 @@
   box-sizing: border-box;
 }
 
+// 字級跟著螢幕寬度放大：手機 16px，1920 寬的螢幕約 21px，整個版面跟著等比例放大
+html {
+  font-size: clamp(16px, 0.35vw + 14.5px, 23px);
+}
+
 body {
   margin: 0;
   font-family: var(--bodyFont);
-  font-size: 17px;
+  font-size: 1rem;
   line-height: 1.8;
   color: var(--darkgray);
   -webkit-font-smoothing: antialiased;
@@ -64,25 +69,23 @@ button {
 
 .site-header {
   width: 100%;
-  max-width: 1320px;
   margin: 0 auto;
-  padding: 1.25rem max(4vw, 1rem) 0.5rem;
+  padding: 1.25rem max(3vw, 1rem) 0.5rem;
 }
 
 .page {
   flex: 1;
   width: 100%;
-  max-width: 1320px;
   margin: 0 auto;
-  padding: 1rem max(4vw, 1rem) 4rem;
+  padding: 1rem max(3vw, 1rem) 4rem;
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr) 230px;
-  gap: 3rem;
+  grid-template-columns: 14rem minmax(0, 1fr) 14rem;
+  gap: 2.5rem;
 }
 
 .center {
   min-width: 0;
-  max-width: 760px;
+  max-width: 44rem; // 一行大約 44 個字，再長就不好讀
   width: 100%;
   justify-self: center;
 }
@@ -97,9 +100,9 @@ button {
   scrollbar-width: thin;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .page {
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 14rem minmax(0, 1fr);
   }
   .sidebar.right {
     display: none;
@@ -125,9 +128,9 @@ button {
 .not-found {
   flex: 1;
   width: 100%;
-  max-width: 1200px;
+  max-width: 84rem;
   margin: 0 auto;
-  padding: 0 max(4vw, 1rem) 4rem;
+  padding: 0 max(3vw, 1rem) 4rem;
 }
 
 .not-found {
@@ -474,9 +477,8 @@ button {
 // ── 頁尾 ─────────────────────────────
 .site-footer {
   width: 100%;
-  max-width: 1320px;
   margin: 0 auto;
-  padding: 2.5rem max(4vw, 1rem) 3rem;
+  padding: 2.5rem max(3vw, 1rem) 3rem;
   border-top: 1px solid var(--lightgray);
   display: flex;
   flex-wrap: wrap;
@@ -914,18 +916,44 @@ body::after {
   opacity: 0.55;
 }
 
-// 文章大標用饅頭黑體；饅頭只有一種字重，不讓瀏覽器假加粗
-.article-title,
+// 字體分工
+// 饅頭黑體：只用在首頁大標和 Kuripsy 品牌名（只有一種字重，不讓瀏覽器假加粗）
+// Noto Sans TC：其他所有標題，越大越粗——2rem 以上 Black、1.3rem 以上 Bold、再小 SemiBold
+// 粉圓：內文
 .k-hero-title,
-.home-cards-heading,
-.home-group-title,
-body[data-slug="index"] .markdown-rendered > h2,
-.k-card-title,
-.k-today-title,
 .k-brand-name {
   font-family: var(--k-display);
   font-weight: 400;
   color: var(--dark);
+}
+
+.article-title,
+.home-cards-heading,
+body[data-slug="index"] .markdown-rendered > h2,
+.k-card-title,
+.k-today-title,
+.home-group-step,
+.ml-step {
+  font-family: var(--headerFont);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--dark);
+}
+
+.home-group-title,
+.ml-track-head,
+.markdown-rendered h2 {
+  font-family: var(--headerFont);
+  font-weight: 700;
+}
+
+.markdown-rendered h3,
+.markdown-rendered h4,
+.toc h3,
+.backlinks h3,
+.callout > .callout-title {
+  font-family: var(--headerFont);
+  font-weight: 600;
 }
 
 h2,
@@ -1264,7 +1292,6 @@ body[data-slug="index"] .home-cards {
   line-height: 1;
   background: none;
   border-radius: 0;
-  font-family: var(--k-display);
   font-size: 1.8rem;
   color: #6f86ff;
 }
@@ -1611,7 +1638,6 @@ body[data-slug="index"] .markdown-rendered > ul > li > a.internal {
   align-items: baseline;
   gap: 0.5rem;
   margin-bottom: 0.4rem;
-  font-family: var(--k-display);
   font-size: 1.15rem;
   color: var(--dark);
   &:hover {
