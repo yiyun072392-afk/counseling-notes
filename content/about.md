@@ -5,7 +5,7 @@ description: Kuripsy 故事心理學是什麼網站、誰在寫、為什麼用�
 
 <div style="display:flex; gap:1.25rem; align-items:stretch;">
 <div style="flex:0 0 auto; align-self:stretch; aspect-ratio:1 / 1; min-width:96px; max-width:min(38%, 280px); display:flex; align-items:center;">
-<img src="/static/icon.png" alt="Kuripsy 故事心理學的標誌" style="width:100%; height:auto; aspect-ratio:1 / 1; object-fit:contain; margin:0;">
+<img src="/static/kuripsy-mark-white.svg" alt="Kuripsy 故事心理學的標誌" style="width:100%; height:auto; aspect-ratio:1 / 1; object-fit:contain; margin:0;">
 </div>
 <div style="flex:1 1 auto; min-width:0;">
 <p>「Kuripsy 故事心理學」是一個心理學筆記網站。</p>
