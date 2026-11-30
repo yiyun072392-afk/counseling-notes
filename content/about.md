@@ -1,13 +1,18 @@
 ---
-title: 關於
+title: 關於本站
 description: Kuripsy 故事心理學是什麼網站、誰在寫、為什麼用故事寫筆記，以及筆記怎麼和 AI 一起寫成。
 ---
 
-「Kuripsy 故事心理學」是一個心理學筆記網站。
-
-每篇筆記都有一段故事，讓愛聽「故事」的「心」，認識自己的「理」。
-
-內容包括但不限於生物心理學、社會心理學和諮商理論，寫給跟我一樣準備心理所考試，但覺得教科書艱深晦澀，難以理解的人，以及好奇「自我與他人心智」的人。
+<div style="display:flex; gap:1.25rem; align-items:stretch;">
+<div style="flex:0 0 auto; align-self:stretch; aspect-ratio:1 / 1; min-width:96px; max-width:min(38%, 280px); display:flex; align-items:center;">
+<img src="/static/icon.png" alt="Kuripsy 故事心理學的標誌" style="width:100%; height:auto; aspect-ratio:1 / 1; object-fit:contain; margin:0;">
+</div>
+<div style="flex:1 1 auto; min-width:0;">
+<p>「Kuripsy 故事心理學」是一個心理學筆記網站。</p>
+<p>每篇筆記都有一段故事，讓愛聽「故事」的「心」，認識自己的「理」。</p>
+<p>內容包括但不限於生物心理學、社會心理學和諮商理論，寫給跟我一樣準備心理所考試，但覺得教科書艱深晦澀，難以理解的人，以及好奇「自我與他人心智」的人。</p>
+</div>
+</div>
 
 ## 我是誰
 

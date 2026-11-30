@@ -1619,6 +1619,29 @@ a.internal {
   }
 }
 
+// 窄手機：選單和搜尋擠在同一行，不要讓搜尋掉到第二行
+@media (max-width: 480px) {
+  .k-menus {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .k-menu-btn,
+  .k-menu-link {
+    padding: 0 0.4rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .k-menu-btn,
+  .k-menu-link {
+    gap: 0.15rem;
+    padding: 0 0.28rem;
+    font-size: 0.84rem;
+  }
+}
+
 // 首頁不需要「本文目錄」
 body[data-slug="index"] .story-toc {
   display: none;
