@@ -214,6 +214,9 @@ function rehypeYoutube() {
         } else parent.children[index] = v
       }
     })
+  }
+}
+
 // ── 站內圖片加上寬高：瀏覽器先預留位置，圖片載入時版面不會跳動 ────────
 const imageSizes = new Map()
 async function sizeOf(src) {
