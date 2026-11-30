@@ -11,6 +11,8 @@ import rehypeStringify from "rehype-stringify"
 import { visit, SKIP } from "unist-util-visit"
 import { toString } from "hast-util-to-string"
 import GithubSlugger from "github-slugger"
+import sharp from "sharp"
+import path from "node:path"
 
 const headingId = (text) => new GithubSlugger().slug(text)
 
@@ -212,6 +214,33 @@ function rehypeYoutube() {
         } else parent.children[index] = v
       }
     })
+// ── 站內圖片加上寬高：瀏覽器先預留位置，圖片載入時版面不會跳動 ────────
+const imageSizes = new Map()
+async function sizeOf(src) {
+  if (!src.startsWith("/")) return null
+  const clean = decodeURIComponent(src.split(/[?#]/)[0])
+  if (imageSizes.has(clean)) return imageSizes.get(clean)
+  let size = null
+  for (const dir of ["public", "content"]) {
+    try {
+      const { width, height } = await sharp(path.join(dir, clean)).metadata()
+      if (width && height) size = { width, height }
+      break
+    } catch {}
+  }
+  imageSizes.set(clean, size)
+  return size
+}
+function rehypeImageSize() {
+  return async (tree) => {
+    const imgs = []
+    visit(tree, "element", (node) => {
+      if (node.tagName === "img" && node.properties.width == null) imgs.push(node)
+    })
+    for (const node of imgs) {
+      const size = await sizeOf(String(node.properties.src ?? ""))
+      if (size) Object.assign(node.properties, size)
+    }
   }
 }
 
@@ -288,6 +317,7 @@ export async function renderMarkdown(md, { resolveNote, resolveAsset, toc = true
     .use(rehypeYoutube)
     .use(rehypeSlug)
     .use(rehypeLinks)
+    .use(rehypeImageSize)
   if (toc) p = p.use(rehypeStoryToc, { headings })
   const html = String(await p.use(rehypeStringify).process(md))
   return { html, links: [...links], headings, tags: [...tags] }
