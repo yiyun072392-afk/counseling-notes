@@ -108,4 +108,4 @@ description: Kuripsy 故事心理學是什麼網站、誰在寫、為什麼用�
 
 有問題、建議或想交流，歡迎到 Threads 找我：[@kuripsy.space](https://www.threads.com/@kuripsy.space)
 
-本站不提供 email 聯絡。
+目前暫不提供 email 聯絡方式。
