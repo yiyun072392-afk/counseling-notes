@@ -44,6 +44,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wan
 >
 > 這名心理師，叫做卡爾．羅傑斯（Carl R. Rogers）。
 
+> [!person] 卡爾．羅傑斯
+> ![卡爾．羅傑斯](/static/people/rogers.webp)
+>
+> Carl Rogers，1902–1987
+> 美國心理學家，創立個人中心治療，提出真誠、無條件正向關懷和同理三個核心條件。
+
 羅傑斯過不去的不是那位媽媽聽不下去。
 
 他後來的著作《成為一個人》可以看見，他對自己有「先入為主的想法」這件事一直耿耿於懷。
@@ -258,6 +264,18 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wan
 
 ### 看羅傑斯本人怎麼做
 
+> [!person] 亞伯特．艾里斯
+> ![亞伯特．艾里斯](/static/people/ellis.webp)
+>
+> Albert Ellis，1913–2007
+> 美國心理學家，創立理情行為治療（REBT），主張困擾來自不合理的信念。
+
+> [!person] 弗里茲．皮爾斯
+> ![弗里茲．皮爾斯](/static/people/fperls.webp)
+>
+> Fritz Perls，1893–1970
+> 德國出生的精神科醫師，和妻子蘿拉．皮爾斯一起創立完形治療。
+
 1965 年的教學影片《心理治療的三種取向》（Three Approaches to Psychotherapy）裡，同一位個案葛洛莉亞（Gloria）依序和羅傑斯、[[完形治療 Gestalt Therapy|弗里茲．皮爾斯]]和艾里斯（Albert Ellis）三位治療師各談一次：
 
 葛洛莉亞是一位剛離婚的媽媽。
@@ -415,6 +433,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wan
 一顆馬鈴薯不必有人教，就知道要朝向有光的地方生長。
 
 ## 個人中心治療是人本心理學在諮商室裡的樣子
+
+> [!person] 亞伯拉罕．馬斯洛
+> ![亞伯拉罕．馬斯洛](/static/people/maslow.webp)
+>
+> Abraham Maslow，1908–1970
+> 美國心理學家，人本心理學的代表人物，提出需求層次和自我實現。
 
 自我實現（self-actualization）也是馬斯洛（Abraham Maslow）人本心理學（humanistic psychology）的核心主題。
 

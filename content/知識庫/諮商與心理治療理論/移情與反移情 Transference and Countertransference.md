@@ -42,6 +42,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Jean-Léon_Gérôme,_Pygmali
 >
 > 她離開的方式，就是她對待 K 先生的方式。
 
+> [!person] 西格蒙德．佛洛伊德
+> ![西格蒙德．佛洛伊德](/static/people/freud.webp)
+>
+> Sigmund Freud，1856–1939
+> 奧地利神經科醫師，精神分析的創立者，提出潛意識、本我自我超我和性心理發展階段。
+
 這名女孩是佛洛伊德筆下的「朵拉」（Dora），本名 [Ida Bauer](https://www.encyclopedia.com/psychology/dictionaries-thesauruses-pictures-and-press-releases/bauer-ida-1882-1945)。
 
 佛洛伊德在 1905 年發表這個案例，並在後記裡承認治療失敗。

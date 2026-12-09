@@ -2000,6 +2000,19 @@ body[data-slug="index"] .markdown-rendered > ul > li > a.internal {
     border-radius: 50%;
     object-fit: cover;
   }
+  // 沒有可用照片的人：名字第一個字的圓形頭像
+  figure.person-initial {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(90, 120, 255, 0.45), rgba(20, 35, 110, 0.75));
+    border: 1px solid rgba(142, 162, 255, 0.4);
+    color: var(--dark);
+    font-family: var(--headerFont);
+    font-size: calc(var(--ph, 88px) * 0.42);
+    font-weight: 700;
+    line-height: 1;
+  }
   p {
     grid-column: 2;
     margin: 0;

@@ -42,6 +42,12 @@ coverLink: "https://www.britannica.com/biography/Karen-Horney"
 
 ## 神經症的根：基本焦慮
 
+> [!person] 西格蒙德．佛洛伊德
+> ![西格蒙德．佛洛伊德](/static/people/freud.webp)
+>
+> Sigmund Freud，1856–1939
+> 奧地利神經科醫師，精神分析的創立者，提出潛意識、本我自我超我和性心理發展階段。
+
 荷妮把佛洛伊德的本能拿掉，換成一個人際的起點：基本焦慮（basic anxiety）。
 
 基本焦慮是孩子覺得自己在一個可能充滿敵意的世界裡，又孤單又無助。
@@ -135,6 +141,12 @@ coverLink: "https://www.britannica.com/biography/Karen-Horney"
 
 做不到這些無理的要求，其實合乎常理；但在暴政下生活的人，總會怨恨自己不夠好。
 
+> [!person] 亞伯特．艾里斯
+> ![亞伯特．艾里斯](/static/people/ellis.webp)
+>
+> Albert Ellis，1913–2007
+> 美國心理學家，創立理情行為治療（REBT），主張困擾來自不合理的信念。
+
 這個想法後來影響艾里斯（Albert Ellis）理情行為治療裡的「必須主義」，和荷妮的「應該的暴政」如出一轍。
 
 ## 荷妮和佛洛伊德哪裡不同
@@ -143,6 +155,12 @@ coverLink: "https://www.britannica.com/biography/Karen-Horney"
 - 治療的重點：佛洛伊德回頭找童年，荷妮更重視現在的焦慮如何運作。
 - 人性觀：佛洛伊德屬於比較悲觀的決定論，荷妮相信每個人都有自我實現的潛能。
 - 自我分析：荷妮認為，輕度的神經症可以靠自己覺察一步步解開。
+
+> [!person] 阿爾弗雷德．阿德勒
+> ![阿爾弗雷德．阿德勒](/static/people/adler.webp)
+>
+> Alfred Adler，1870–1937
+> 奧地利醫師，早年參與佛洛伊德的精神分析圈子，後來另創個體心理學，重視自卑感和社會情懷。
 
 荷妮重視社會和成長的觀點，和[[阿德勒治療 Adlerian therapy|阿德勒]]接近，也影響後來的人本心理學。
 

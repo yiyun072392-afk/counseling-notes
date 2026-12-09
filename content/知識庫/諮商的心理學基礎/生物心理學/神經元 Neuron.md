@@ -35,6 +35,18 @@ coverLink: "https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg"
 
 他們吵的問題是：神經系統是一張綿延不絕的網，還是由各自獨立的細胞組成？
 
+> [!person] 聖地牙哥．拉蒙．卡哈爾
+> ![聖地牙哥．拉蒙．卡哈爾](/static/people/cajal.webp)
+>
+> Santiago Ramón y Cajal，1852–1934
+> 西班牙神經解剖學家，用高基的染色法畫出大量神經細胞，證明神經元各自獨立，1906 年和高基共同獲得諾貝爾獎。
+
+> [!person] 卡米洛．高基
+> ![卡米洛．高基](/static/people/golgi.webp)
+>
+> Camillo Golgi，1843–1926
+> 義大利醫師，發明能把單一神經細胞整顆染黑的銀染色法，卻主張神經系統連成一整片網。
+
 發明染色法的是卡米洛．高基（Camillo Golgi），主張神經元各自獨立的是卡哈爾（Santiago Ramón y Cajal）。
 
 一直以來，都沒有人能證明誰對誰錯。
@@ -86,6 +98,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg"
 >     - [ ] 用髓鞘接收，用細胞本體送出｜髓鞘是包在軸突外面的絕緣皮。
 
 ## 訊號怎麼在神經元裡跑
+
+> [!person] 路易吉．伽伐尼
+> ![路易吉．伽伐尼](/static/people/galvani.webp)
+>
+> Luigi Galvani，1737–1798
+> 義大利醫師，在青蛙腿的實驗裡發現肌肉和神經帶有電。
 
 [[神經系統|伽伐尼在青蛙腿上看到的電]]，就是在神經元裡跑的訊號。
 

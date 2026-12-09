@@ -46,6 +46,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:London_Blitz_791940.jpg"
 >
 > 談嬰兒，就一定要談嬰兒和照顧者之間的關係。
 
+> [!person] 唐諾．溫尼考特
+> ![唐諾．溫尼考特](/static/people/winnicott.webp)
+>
+> Donald Winnicott，1896–1971
+> 英國小兒科醫師與精神分析師，客體關係學派的代表人物，提出「夠好的母親」和過渡性客體。照片：Wellcome Collection（CC BY 4.0）
+
 這名小兒科醫師是英國的[溫尼考特](https://encyclopedia.com/people/medicine/psychology-and-psychiatry-biographies/donald-winnicott)（Donald Winnicott）。
 
 他後來回憶，這句話是他在 1942 年前後的英國精神分析學會會議上脫口而出的。
@@ -64,6 +70,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:London_Blitz_791940.jpg"
 
 - 內在客體不等於真實的母親，而是嬰兒經驗到的母親。
 - 內在客體的互動模式會變成一生的人際模板。長大後，人常常用同一個模板去看伴侶、朋友和治療師。
+
+> [!person] 西格蒙德．佛洛伊德
+> ![西格蒙德．佛洛伊德](/static/people/freud.webp)
+>
+> Sigmund Freud，1856–1939
+> 奧地利神經科醫師，精神分析的創立者，提出潛意識、本我自我超我和性心理發展階段。
 
 佛洛伊德看重的是本能，客體只是滿足本能的對象。
 

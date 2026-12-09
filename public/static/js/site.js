@@ -414,7 +414,7 @@
 ;(() => {
   const article = document.querySelector(".markdown-rendered")
   if (!article) return
-  const imgs = [...article.querySelectorAll("img")].filter((img) => !img.closest("a"))
+  const imgs = [...article.querySelectorAll("img")].filter((img) => !img.closest("a") && !img.closest(".callout[data-callout=\"person\"]")) // 人物卡的小頭像不放大
   if (!imgs.length) return
   const box = document.createElement("div")
   box.className = "lightbox"
