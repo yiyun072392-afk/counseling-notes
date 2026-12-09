@@ -5,7 +5,7 @@ tags:
   - 神經
   - 腦幹
   - 閉鎖症候群
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray719.png?width=1600"
+cover: "/static/covers/gray719.webp"
 coverFocus: "50,35"
 coverAlt: "《格雷氏解剖學》的腦幹圖，1918"
 coverCredit: "Henry Vandyke Carter"

@@ -6,7 +6,7 @@ tags:
   - 大腦
   - 枕葉
   - 視覺
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray722.png?width=1600"
+cover: "/static/covers/gray722.webp"
 coverFocus: "50,22"
 coverAlt: "《格雷氏解剖學》的視覺路徑圖"
 coverCredit: "Henry Vandyke Carter"

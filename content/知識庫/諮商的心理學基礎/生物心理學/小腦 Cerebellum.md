@@ -4,7 +4,7 @@ description: 小腦的構造與分區、同側控制、受損後的共濟失調�
 tags:
   - 神經
   - 小腦
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Cajal_(1888)_firt_drawing_of_nervous_system.gif?width=1600"
+cover: "/static/covers/cajal-1888-firt-drawing-of-nervous-system.webp"
 coverFocus: "50,50"
 coverAlt: "卡哈爾第一張神經系統手繪，1888"
 coverCredit: "Javier DeFelipe（CC BY-SA 4.0）"

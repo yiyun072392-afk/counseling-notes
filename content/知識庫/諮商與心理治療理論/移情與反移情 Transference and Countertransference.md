@@ -8,7 +8,7 @@ tags:
   - 精神分析
   - 治療關係
   - 諮商理論
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-L%C3%A9on_G%C3%A9r%C3%B4me,_Pygmalion_and_Galatea,_ca._1890.jpg?width=1600"
+cover: "/static/covers/jean-le-on-ge-ro-me-pygmalion-and-galatea-ca-1890.webp"
 coverFocus: "40,22"
 coverAlt: "傑洛姆〈皮格馬利翁與伽拉忒亞〉，1890"
 coverCredit: "Jean-Léon Gérôme"

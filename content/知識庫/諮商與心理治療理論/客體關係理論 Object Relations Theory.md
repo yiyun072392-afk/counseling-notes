@@ -8,7 +8,7 @@ tags:
   - 精神分析
   - 客體關係
   - 諮商理論
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/London_Blitz_791940.jpg?width=1600"
+cover: "/static/covers/london-blitz-791940.webp"
 coverFocus: "50,55"
 coverAlt: "倫敦大轟炸後的泰晤士河，1940"
 coverCredit: "New York Times Paris Bureau Collection"

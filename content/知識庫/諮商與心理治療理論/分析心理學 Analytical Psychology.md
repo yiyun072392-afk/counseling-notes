@@ -9,7 +9,7 @@ tags:
   - 精神分析
   - 榮格
   - 諮商理論
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/George_Washington_Dampfer.jpg?width=1600"
+cover: "/static/covers/george-washington-dampfer.webp"
 coverFocus: "50,45"
 coverAlt: "喬治華盛頓號郵輪，1909"
 coverCredit: "Wikimedia Commons"
