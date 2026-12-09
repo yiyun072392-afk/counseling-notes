@@ -264,8 +264,10 @@ Breuer 靠催眠讓安娜．歐說出往事，但不是每個病人都進得了�
 留下來的學派，焦點一步步從本能移到自我，再移到人與人的關係。
 
 > [!person] 約翰．鮑比
+> ![約翰．鮑比](/static/people/bowlby.webp)
+>
 > John Bowlby，1907–1990
-> 英國精神科醫師與精神分析師，結合動物行為學提出依附理論。
+> 英國精神科醫師與精神分析師，結合動物行為學提出依附理論。照片：[來源](https://en.wikipedia.org/wiki/File:John_Bowlby.jpg)
 
 > [!person] 凱倫．荷妮
 > ![凱倫．荷妮](/static/people/horney.webp)
