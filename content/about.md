@@ -36,7 +36,7 @@ description: Kuripsy 故事心理學是什麼網站、誰在寫、為什麼用�
 
 每篇文章採用故事作為楔子的原因，除了我是編劇出身之外，最主要的原因還是看過《閱讀前哨站》的瓦基[採訪 PAPAYA 電腦教室](https://youtu.be/9gAEF3D57qw?t=775)時提到：「聖經裡的耶穌運用故事和比喻，幫助理解困難概念」的作法。
 
-[教科書的撰寫方式](https://www.threads.com/@anxious_secure/post/Ddtfa6kn9hU)，本來就和我們平常閱讀的書籍不同，所以讀完很快就忘了。
+[教科書的撰寫方式](https://www.threads.com/@kuripsy.space/post/Ddtfa6kn9hU)，本來就和我們平常閱讀的書籍不同，所以讀完很快就忘了。
 
 但是，如果把教科書的內容，改寫成類似故事的架構，我想就會容易記憶許多。
 
@@ -99,7 +99,13 @@ description: Kuripsy 故事心理學是什麼網站、誰在寫、為什麼用�
 - 安心專線 1925：衛福部的免付費專線，24 小時全年無休
 - 生命線 1995：24 小時全年無休
 - 張老師專線 1980：週一到週六 9:00–21:30、週日 9:00–17:00，中間有休息時段
-- 青壯世代心理健康支持方案：可以看我在 Threads 提供的連結，也歡迎來我的社群媒體交流喔～
+- 青壯世代心理健康支持方案：可以看我在 Threads 提供的連結，也歡迎到[下方的聯絡方式](#聯絡我)找我交流喔～
 
-<blockquote data-theme="auto" class="text-post-media" data-text-post-permalink="https://www.threads.com/@anxious_secure/post/DX3pASwkX11" data-text-post-version="0" id="ig-tp-DX3pASwkX11" style="background:#FFF; border-width:1px; border-style:solid; border-color:#00000026; border-radius:16px; max-width:650px; margin:1px; min-width:270px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><a href="https://www.threads.com/@anxious_secure/post/DX3pASwkX11" style="background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; font-family:-apple-system, BlinkMacSystemFont, sans-serif;" target="_blank"><div style="padding:40px; display:flex; flex-direction:column; align-items:center;"><div style="font-size:15px; line-height:21px; color:#000000; font-weight:600;">在 Threads 查看</div></div></a></blockquote>
+<blockquote data-theme="auto" class="text-post-media" data-text-post-permalink="https://www.threads.com/@kuripsy.space/post/DX3pASwkX11" data-text-post-version="0" id="ig-tp-DX3pASwkX11" style="background:#FFF; border-width:1px; border-style:solid; border-color:#00000026; border-radius:16px; max-width:650px; margin:1px; min-width:270px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><a href="https://www.threads.com/@kuripsy.space/post/DX3pASwkX11" style="background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%; font-family:-apple-system, BlinkMacSystemFont, sans-serif;" target="_blank"><div style="padding:40px; display:flex; flex-direction:column; align-items:center;"><div style="font-size:15px; line-height:21px; color:#000000; font-weight:600;">在 Threads 查看</div></div></a></blockquote>
 <script async src="https://www.threads.com/embed.js"></script>
+
+## 聯絡我
+
+有問題、建議或想交流，歡迎到 Threads 找我：[@kuripsy.space](https://www.threads.com/@kuripsy.space)
+
+本站不提供 email 聯絡。
