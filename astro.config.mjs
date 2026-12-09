@@ -42,8 +42,8 @@ const copyContentAssets = () => ({
 
 // 饅頭黑體（只用在首頁分區標題、側邊選單的主線標題）整套有 1.3 MB。
 // 建站完成後，把網站上真正用到這個字型的字挑出來，只留這些字，檔案縮到幾 KB。
-// 之後改了標題也會自動跟著更新；要換用這個字型的地方，記得也加進 DISPLAY_CLASSES。
-const DISPLAY_CLASSES = ["ml-track-head", "home-group-title"]
+// 之後改了標題也會自動跟著更新；要換用這個字型的地方，記得也加進 DISPLAY_CLASSES（要和 global.scss 裡用 --k-display 的 class 一致）。
+const DISPLAY_CLASSES = ["k-hero-title", "k-brand-name", "home-cards-heading", "home-group-title", "home-group-step", "ml-track-head"]
 const DISPLAY_FONT = "static/fonts/MantouSans-Regular.woff2"
 const subsetDisplayFont = () => ({
   name: "subset-display-font",
