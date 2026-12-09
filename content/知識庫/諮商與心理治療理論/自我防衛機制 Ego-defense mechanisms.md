@@ -88,7 +88,7 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Medusa_-_Google
 
 分層的依據是扭曲現實的程度。
 
-![[自我防衛機制-防衛四層級.png]]
+![[自我防衛機制-防衛四層級.png#full]]
 
 越不成熟的防衛，[扭曲現實越嚴重](https://pmc.ncbi.nlm.nih.gov/articles/PMC10587586/)，對適應生活的代價也越大。
 

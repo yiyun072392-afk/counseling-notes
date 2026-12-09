@@ -35,8 +35,10 @@ function remarkWikiLinks({ resolveNote, resolveAsset, onLink }) {
         const target = (pipe < 0 ? inner : inner.slice(0, pipe)).trim()
         const alias = pipe < 0 ? null : inner.slice(pipe + 1).trim()
         if (embed) {
-          const src = resolveAsset(target)
-          if (src) out.push({ type: "image", url: src, alt: alias ?? "", title: null })
+          // ![[圖片.png#full]]：整欄寬、不繞圖
+          const full = target.endsWith("#full")
+          const src = resolveAsset(full ? target.slice(0, -5) : target)
+          if (src) out.push({ type: "image", url: full ? `${src}#full` : src, alt: alias ?? "", title: null })
           else out.push({ type: "text", value: m[0] })
           continue
         }
@@ -217,6 +219,33 @@ function rehypeYoutube() {
   }
 }
 
+// ── 內文圖片預設文繞圖：單獨成段的圖片換成 <figure>，靠右浮動，文字繞著走 ──────
+// 網址加上 #full 就改成整欄寬、不繞圖（適合圖表）；![替代文字](圖片 "說明") 的說明會變成圖說
+function rehypeFigure() {
+  return (tree) => {
+    visit(tree, "element", (node, index, parent) => {
+      if (node.tagName !== "p" || !parent || index == null) return
+      const kids = node.children.filter((c) => !(c.type === "text" && !c.value.trim()))
+      if (kids.length !== 1 || kids[0].type !== "element" || kids[0].tagName !== "img") return
+      const img = kids[0]
+      let src = String(img.properties.src ?? "")
+      const full = /#(?:.*&)?full\b/.test(src)
+      if (full) src = src.replace(/#full$/, "").replace(/&full\b/, "")
+      img.properties.src = src
+      const caption = img.properties.title
+      delete img.properties.title
+      const children = [img]
+      if (caption) children.push({ type: "element", tagName: "figcaption", properties: {}, children: [{ type: "text", value: String(caption) }] })
+      parent.children[index] = {
+        type: "element",
+        tagName: "figure",
+        properties: { className: [full ? "figure-full" : "figure-wrap"] },
+        children,
+      }
+    })
+  }
+}
+
 // ── 站內圖片加上寬高：瀏覽器先預留位置，圖片載入時版面不會跳動 ────────
 const imageSizes = new Map()
 async function sizeOf(src) {
@@ -318,6 +347,7 @@ export async function renderMarkdown(md, { resolveNote, resolveAsset, toc = true
     })
     .use(rehypeRaw)
     .use(rehypeYoutube)
+    .use(rehypeFigure)
     .use(rehypeSlug)
     .use(rehypeLinks)
     .use(rehypeImageSize)
