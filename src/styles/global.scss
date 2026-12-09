@@ -1923,3 +1923,43 @@ body[data-slug="index"] .markdown-rendered > ul > li > a.internal {
   font-size: clamp(2rem, 3vw, 2.8rem);
   line-height: 1.2;
 }
+
+// ── 內文圖片：預設文繞圖（靠右），#full 的圖表維持整欄寬 ─────────────
+.markdown-rendered {
+  figure.figure-wrap {
+    float: right;
+    clear: right;
+    width: min(40%, 320px);
+    margin: 0.35rem 0 1rem 1.5rem;
+  }
+  figure.figure-full {
+    clear: both;
+    margin: 1.5rem 0;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--darkgray);
+  }
+  // 小標題、表格、提示框、影片從圖片下方重新開始，不擠在圖片旁邊
+  h1, h2, h3, h4, hr, table, .callout, .video-embed, figure:not(.figure-wrap), iframe {
+    clear: both;
+  }
+  ul, ol {
+    display: flow-root;
+  }
+}
+@media (max-width: 640px) {
+  .markdown-rendered figure.figure-wrap {
+    float: none;
+    width: auto;
+    max-width: 360px;
+    margin: 1.25rem auto;
+  }
+}
