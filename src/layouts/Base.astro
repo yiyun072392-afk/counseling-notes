@@ -4,6 +4,8 @@ import "../styles/global.scss"
 import Nav from "../components/Nav.astro"
 import { SITE } from "../lib/site.js"
 
+const GOOGLE_FONTS = "https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@600;700;900&display=swap"
+
 // 每次建置換一個版本號，瀏覽器才不會一直用舊的 site.js
 const BUILD = Date.now().toString(36)
 // seoTitle：搜尋結果顯示的標題（frontmatter 寫了就用它，頁面上的大標不變）
@@ -47,7 +49,10 @@ const ogImage = new URL(image ?? "/static/og-image.png", SITE.url).href
     <link rel="preload" href="/static/fonts/MantouSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@600;700;900&display=swap" />
+    {/* Google Fonts 的樣式表有 136 KB（中文字型切成很多小塊），直接載入會擋住整個畫面。
+        改成先預載、載完才套用：畫面先用系統字顯示，字型到了再換上。 */}
+    <link rel="preload" as="style" href={GOOGLE_FONTS} onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href={GOOGLE_FONTS} /></noscript>
 
     {/* Google Tag Manager；quartz_nav 事件沿用舊網站的設定，GA4 的觸發條件不用改 */}
     <script is:inline define:vars={{ id: SITE.gtm }}>
