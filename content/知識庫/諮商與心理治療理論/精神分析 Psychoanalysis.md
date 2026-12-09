@@ -8,7 +8,7 @@ aliases:
 tags:
   - 精神分析
   - 諮商理論
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Psyche-Waterhouse.jpg?width=1600"
+cover: "/static/covers/psyche-waterhouse.webp"
 coverFocus: "68,30"
 coverAlt: "沃特豪斯〈賽姬打開金盒〉，1903"
 coverCredit: "John William Waterhouse"

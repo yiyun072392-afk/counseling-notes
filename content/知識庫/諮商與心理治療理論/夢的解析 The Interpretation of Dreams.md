@@ -8,7 +8,7 @@ tags:
   - 精神分析
   - 夢
   - 諮商理論
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Pierre-Narcisse_Gu%C3%A9rin_-_Morpheus_and_Iris_-_WGA10971.jpg?width=1600"
+cover: "/static/covers/pierre-narcisse-gue-rin-morpheus-and-iris-wga10971.webp"
 coverFocus: "60,25"
 coverAlt: "蓋蘭〈摩耳甫斯與伊里斯〉，1811"
 coverCredit: "Pierre-Narcisse Guérin"

@@ -5,7 +5,7 @@ tags:
   - 神經
   - 周圍神經系統
   - 本體感覺
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Vesalius_Fabrica_p164.jpg?width=1600"
+cover: "/static/covers/vesalius-fabrica-p164.webp"
 coverFocus: "45,16"
 coverAlt: "維薩里《人體的構造》，1543"
 coverCredit: "Andreas Vesalius"

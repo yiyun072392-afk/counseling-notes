@@ -5,7 +5,7 @@ tags:
   - 完形治療
   - 人本取向
   - 諮商理論
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Wien_-_Wohnhaus_Sigmund_Freuds.JPG?width=1600"
+cover: "/static/covers/wien-wohnhaus-sigmund-freuds.webp"
 coverFocus: "40,55"
 coverAlt: "維也納貝格巷 19 號，佛洛伊德的住處與診所（C.Stadler/Bwag 攝，CC BY-SA 4.0）"
 coverCredit: "C.Stadler/Bwag（CC BY-SA 4.0）"

@@ -4,7 +4,7 @@ description: 從安娜．佛洛伊德 1936 年的《自我與防衛機制》出�
 tags:
   - 精神分析
   - 防衛機制
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Caravaggio_-_Medusa_-_Google_Art_Project.jpg?width=1600"
+cover: "/static/covers/caravaggio-medusa-google-art-project.webp"
 coverFocus: "50,48"
 coverAlt: "卡拉瓦喬〈梅杜莎〉盾牌，1597"
 coverCredit: "Caravaggio"

@@ -6,7 +6,7 @@ tags:
   - 間腦
   - 視丘
   - 下視丘
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Waterhouse-sleep_and_his_half-brother_death-1874.jpg?width=1600"
+cover: "/static/covers/waterhouse-sleep-and-his-half-brother-death-1874.webp"
 coverFocus: "30,40"
 coverAlt: "沃特豪斯〈睡神與他的兄弟死神〉，1874"
 coverCredit: "John William Waterhouse"

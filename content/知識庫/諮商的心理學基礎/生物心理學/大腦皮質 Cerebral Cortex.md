@@ -7,7 +7,7 @@ tags:
   - 大腦皮質
 aliases:
   - 大腦皮質與四大腦葉 Cerebral Cortex and Lobes
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Gray726.svg?width=1600"
+cover: "/static/covers/gray726.webp"
 coverFocus: "50,45"
 coverAlt: "《格雷氏解剖學》的大腦側面圖，1918"
 coverCredit: "Henry Vandyke Carter"

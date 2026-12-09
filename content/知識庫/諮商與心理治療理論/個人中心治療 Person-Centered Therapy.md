@@ -5,7 +5,7 @@ tags:
   - 個人中心治療
   - 人本取向
   - 諮商理論
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg?width=1600"
+cover: "/static/covers/caspar-david-friedrich-wanderer-above-the-sea-of-fog.webp"
 coverFocus: "45,40"
 coverAlt: "弗里德里希〈霧海上的旅人〉，約 1818"
 coverCredit: "Caspar David Friedrich"

@@ -10,7 +10,7 @@ tags:
   - 精神分析
   - 自體心理學
   - 諮商理論
-cover: "https://commons.wikimedia.org/wiki/Special:FilePath/Narcissus-Caravaggio_(1594-96)_edited.jpg?width=1600"
+cover: "/static/covers/narcissus-caravaggio-1594-96-edited.webp"
 coverFocus: "35,30"
 coverAlt: "卡拉瓦喬〈納西瑟斯〉"
 coverCredit: "Caravaggio"
