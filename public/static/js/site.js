@@ -378,3 +378,93 @@
   addEventListener("pagehide", () => synth.cancel())
   box.hidden = false
 })()
+
+// ── 人物卡：照片的直徑跟右邊文字一樣高（存成 --ph），文字換行改變高度時重算 ──
+;(() => {
+  const cards = [...document.querySelectorAll('.callout[data-callout="person"]')]
+  if (!cards.length) return
+  const textHeight = (card) => {
+    const parts = [...card.querySelectorAll(":scope > .callout-title, :scope > .callout-content > p")]
+    if (!parts.length) return 0
+    const top = parts[0].getBoundingClientRect().top
+    const bottom = Math.max(...parts.map((el) => el.getBoundingClientRect().bottom))
+    return bottom - top
+  }
+  const fit = (card) => {
+    // 照片變寬會擠壓文字、讓文字變高，所以重複量幾次直到穩定
+    for (let i = 0; i < 4; i++) {
+      // 上限：卡片寬度的 28%、最大 140px，免得窄卡片的照片把文字擠成長條
+      const cap = Math.min(140, card.clientWidth * 0.28)
+      const h = Math.round(Math.max(64, Math.min(textHeight(card), cap)))
+      if (card.style.getPropertyValue("--ph") === h + "px") break
+      card.style.setProperty("--ph", h + "px")
+    }
+  }
+  const all = () => cards.forEach(fit)
+  all()
+  if (document.fonts) document.fonts.ready.then(all)
+  let t
+  addEventListener("resize", () => {
+    clearTimeout(t)
+    t = setTimeout(all, 100)
+  })
+})()
+
+// ── 圖片燈箱：點文章裡的圖片，放大顯示在畫面中間；點背景、按 Esc 或關閉鈕收起 ──
+;(() => {
+  const article = document.querySelector(".markdown-rendered")
+  if (!article) return
+  const imgs = [...article.querySelectorAll("img")].filter((img) => !img.closest("a"))
+  if (!imgs.length) return
+  const box = document.createElement("div")
+  box.className = "lightbox"
+  box.hidden = true
+  box.setAttribute("role", "dialog")
+  box.setAttribute("aria-modal", "true")
+  box.setAttribute("aria-label", "放大圖片")
+  box.innerHTML =
+    '<button class="lightbox-close" type="button" aria-label="關閉">×</button>' +
+    '<figure class="lightbox-figure"><img alt="" /><figcaption></figcaption></figure>'
+  document.body.append(box)
+  const big = box.querySelector("img")
+  const cap = box.querySelector("figcaption")
+  const closeBtn = box.querySelector(".lightbox-close")
+  let last = null
+  const open = (img) => {
+    last = img
+    big.src = img.currentSrc || img.src
+    big.alt = img.alt
+    const fc = img.closest("figure")?.querySelector("figcaption")
+    cap.textContent = fc ? fc.textContent : img.alt || ""
+    cap.hidden = !cap.textContent
+    box.hidden = false
+    document.documentElement.classList.add("lightbox-open")
+    closeBtn.focus()
+  }
+  const close = () => {
+    box.hidden = true
+    big.removeAttribute("src")
+    document.documentElement.classList.remove("lightbox-open")
+    last?.focus()
+  }
+  imgs.forEach((img) => {
+    img.classList.add("zoomable")
+    img.tabIndex = 0
+    img.addEventListener("click", (e) => {
+      e.stopPropagation()
+      open(img)
+    })
+    img.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault()
+        open(img)
+      }
+    })
+  })
+  box.addEventListener("click", (e) => {
+    if (e.target !== big) close()
+  })
+  addEventListener("keydown", (e) => {
+    if (!box.hidden && e.key === "Escape") close()
+  })
+})()

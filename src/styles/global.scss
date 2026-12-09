@@ -1968,8 +1968,8 @@ body[data-slug="index"] .markdown-rendered > ul > li > a.internal {
 .markdown-rendered .callout[data-callout="person"] {
   clear: none;
   display: grid;
-  grid-template-columns: 72px 1fr;
-  column-gap: 1rem;
+  grid-template-columns: var(--ph, 88px) 1fr;
+  column-gap: 1.1rem;
   row-gap: 0.2rem;
   align-items: start;
   margin: 1.25rem 0;
@@ -1982,17 +1982,21 @@ body[data-slug="index"] .markdown-rendered > ul > li > a.internal {
   & > .callout-content {
     display: contents;
   }
+  // 照片跟卡片內容一樣高：site.js 量出文字高度存成 --ph，沒有 JS 時用 88px
   figure {
     grid-column: 1;
-    grid-row: 1 / span 3;
-    float: none;
-    width: 72px;
-    margin: 0;
+    grid-row: 1 / span 4;
     align-self: center;
+    float: none;
+    width: var(--ph, 88px);
+    height: var(--ph, 88px);
+    margin: 0;
   }
   figure img {
-    width: 72px;
-    height: 72px;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
     border-radius: 50%;
     object-fit: cover;
   }
@@ -2001,5 +2005,70 @@ body[data-slug="index"] .markdown-rendered > ul > li > a.internal {
     margin: 0;
     color: var(--darkgray);
     line-height: 1.6;
+  }
+}
+
+// ── 圖片燈箱：點文章圖片放大 ─────────────────────────────
+.markdown-rendered img.zoomable {
+  cursor: zoom-in;
+}
+html.lightbox-open {
+  overflow: hidden;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: rgba(4, 8, 16, 0.92);
+  cursor: zoom-out;
+  &[hidden] {
+    display: none;
+  }
+}
+.lightbox-figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  img {
+    max-width: min(92vw, 1400px);
+    max-height: calc(100vh - 9rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    cursor: default;
+  }
+  figcaption {
+    max-width: 60ch;
+    color: #d8e2f0;
+    font-size: 0.9rem;
+    text-align: center;
+    line-height: 1.5;
+  }
+}
+.lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.25);
   }
 }
