@@ -151,7 +151,7 @@ export const shortName = (s) => {
 function buildTree(notes) {
   const root = { name: "", path: "", folders: new Map(), files: [] }
   for (const n of notes) {
-    if (n.slug === "index" || n.slug === "about") continue
+    if (n.slug === "index" || n.slug === "about" || n.slug === "privacy") continue
     let node = root
     if (n.dir) {
       for (const seg of n.dir.split("/")) {

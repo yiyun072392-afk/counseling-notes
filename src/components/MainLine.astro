@@ -17,20 +17,16 @@ const countIn = (folder) => notes.filter((n) => !n.isFolderIndex && n.rel.starts
           <h3 class="home-group-title">{g.title}</h3>
         </div>
         <div class="home-cards-grid">
-          {g.items.map(({ folder, name }) => {
-            const count = countIn(folder)
-            return count > 0 ? (
+          {/* 還沒有文章的學科先不顯示，有文章後自動出現 */}
+          {g.items
+            .map((it) => ({ ...it, count: countIn(it.folder) }))
+            .filter((it) => it.count > 0)
+            .map(({ folder, name, count }) => (
               <a class="home-card" href={folderHref(`知識庫/${folder}`)}>
                 <span class="home-card-title">{name}</span>
                 <span class="home-card-count">{count} 篇</span>
               </a>
-            ) : (
-              <div class="home-card is-empty">
-                <span class="home-card-title">{name}</span>
-                <span class="home-card-count">未開墾</span>
-              </div>
-            )
-          })}
+            ))}
         </div>
       </div>
     ))
