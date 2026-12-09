@@ -7,6 +7,19 @@ import matter from "gray-matter"
 import { renderMarkdown } from "./markdown.js"
 import { noteUrl, folderHref } from "./urls.js"
 
+// 「## 待補」是寫給自己看的清單：原始檔保留，網站上不顯示。
+// 從這個標題開始，略過到下一個一級或二級標題、或分隔線「---」為止。
+export function stripPending(md) {
+  const out = []
+  let skipping = false
+  for (const line of md.split("\n")) {
+    if (/^##\s*待補/.test(line)) { skipping = true; continue }
+    if (skipping && (/^#{1,2}\s/.test(line) || /^---\s*$/.test(line))) skipping = false
+    if (!skipping) out.push(line)
+  }
+  return out.join("\n")
+}
+
 export const CONTENT = path.resolve("content")
 
 export const slugify = (p) =>
@@ -77,7 +90,7 @@ export async function loadSite() {
       cover: data.cover
         ? { src: data.cover, focus: data.coverFocus ?? "50,50", alt: data.coverAlt ?? "", credit: data.coverCredit ?? "", link: data.coverLink ?? "" }
         : null,
-      body: content,
+      body: stripPending(content),
     }
   }).filter((n) => !n.draft)
 
