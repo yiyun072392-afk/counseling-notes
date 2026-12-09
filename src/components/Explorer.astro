@@ -9,7 +9,10 @@ const { notes, bySlug, resolveNote } = await loadSite()
 const order = readingOrder(bySlug.get("index"), resolveNote)
 const tracks = MAIN_LINE.map((t) => ({
   ...t,
-  items: t.items.map((it) => ({ ...it, href: folderHref(`知識庫/${it.folder}`), list: notesIn(it.folder, notes, order) })),
+  items: t.items
+    .map((it) => ({ ...it, href: folderHref(`知識庫/${it.folder}`), list: notesIn(it.folder, notes, order) }))
+    // 還沒有文章的學科先不顯示，有文章後自動出現
+    .filter((it) => it.list.length > 0),
 }))
 ---
 
@@ -22,13 +25,7 @@ const tracks = MAIN_LINE.map((t) => ({
           {t.title}
         </a>
         <ul class="ml-subjects">
-          {t.items.map((it) =>
-            it.list.length === 0 ? (
-              <li class="ml-subject is-empty">
-                <span>{it.name}</span>
-                <span class="ml-count">未開墾</span>
-              </li>
-            ) : (
+          {t.items.map((it) => (
               <li class="ml-subject">
                 <details open={current.startsWith(encodeURI(it.href)) || current.startsWith(it.href) || it.list.some((n) => n.href === current)}>
                   <summary>
@@ -46,8 +43,7 @@ const tracks = MAIN_LINE.map((t) => ({
                   </ol>
                 </details>
               </li>
-            ),
-          )}
+          ))}
         </ul>
       </section>
     ))

@@ -39,6 +39,7 @@ export const NOTE_URL = {
   性心理發展階段: "psychosexual-stages",
   精神分析的女性主義批判: "feminist-critique-of-psychoanalysis",
   about: "about",
+  privacy: "privacy",
   index: "index",
 }
 
