@@ -35,6 +35,7 @@ seoTitle: Kuripsy 故事心理學｜用故事讀懂大腦、心理學與諮商�
 - <span class="story-year" data-y="1880">1880</span>![沃特豪斯〈賽姬打開金盒〉，1903](/static/images/psyche-waterhouse.webp#f=68,30)[[精神分析 Psychoanalysis|她喝不下水，直到說出那段往事]]精神分析：潛意識、本我自我超我和防衛機制
 - <span class="story-year" data-y="1900">1900</span>![傑洛姆〈皮格馬利翁與伽拉忒亞〉，1890](/static/images/jean-le-on-ge-ro-me-pygmalion-and-galatea-ca-1890.webp#f=40,22)[[移情與反移情 Transference and Countertransference|十八歲的病人，十一週就離開]]移情與反移情：個案把過去的關係帶進治療室
 - <span class="story-year" data-y="1904">1904</span>![《格雷氏解剖學》的視覺路徑圖](/static/images/gray722.webp#f=50,22)[[枕葉 Occipital Lobe|後腦中彈的士兵，視野缺一塊]]枕葉：視覺皮質和視野缺損
+- <span class="story-year" data-y="1943">1943</span>![察契斯基和魯利亞](/static/images/luria-zasetsky.webp#f=50,35)[[神經心理學導論|破碎的人]]神經心理學導論：從行為推測大腦，定位論與整體論之爭
 - <span class="story-year" data-y="1952">1952</span>![羅伯遜紀錄片《兩歲孩子去醫院》，1952](/static/covers/robertson-two-year-old.webp#f=45,32)[[依附理論 Attachment Theory|兩歲女孩住院八天，媽媽不能陪]]依附理論：四種依附類型，和長大後的親密關係
 - <span class="story-year" data-y="1953">1953</span>![H.M.（亨利．莫萊森），60 歲](/static/covers/henry-molaison.webp#f=55,35)[[顳葉 Temporal Lobe|手術後，他再也記不住新的事]]顳葉：海馬迴、記憶和語言理解
 - <span class="story-year" data-y="1967">1967</span>![《格雷氏解剖學》的腦葉分區圖](/static/images/brain-diagram-without-text.webp#f=65,35)[[頂葉 Parietal Lobe|畫家中風後，自畫像只剩右半邊]]頂葉：觸覺、空間和半側忽略
