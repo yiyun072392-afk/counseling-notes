@@ -54,8 +54,10 @@ coverLink: "http://www.robertsonfilms.info/2_year_old.htm"
 ![](https://www.youtube.com/watch?v=TZ1H8toVz6M)
 
 > [!person] 約翰．鮑比
+> ![約翰．鮑比](/static/people/bowlby.webp)
+>
 > John Bowlby，1907–1990
-> 英國精神科醫師與精神分析師，結合動物行為學提出依附理論。
+> 英國精神科醫師與精神分析師，結合動物行為學提出依附理論。照片：[來源](https://en.wikipedia.org/wiki/File:John_Bowlby.jpg)
 
 他的合作者是英國精神科醫師鮑比（John Bowlby）。
 
@@ -240,8 +242,10 @@ Laura 兩歲半，正好在第三階段「明確依附期」的尾聲左右：
 ## Ainsworth 用陌生情境測量依附
 
 > [!person] 瑪麗．安斯沃斯
+> ![瑪麗．安斯沃斯](/static/people/ainsworth.webp)
+>
 > Mary Ainsworth，1913–1999
-> 美裔加拿大發展心理學家，設計陌生情境實驗，讓依附可以觀察和分類。
+> 美裔加拿大發展心理學家，設計陌生情境實驗，讓依附可以觀察和分類。照片：[來源](https://psychology.tcnj.edu/wp-content/uploads/sites/155/2018/10/Ainsworth.jpg)
 
 鮑比雖然是依附理論的奠基者，但是讓理論可以量化研究的功臣，是他的同事安斯沃斯（Mary Ainsworth）。
 

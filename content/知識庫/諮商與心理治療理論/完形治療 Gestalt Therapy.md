@@ -95,8 +95,10 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Wien_-_Wohnhaus_Sigmund_Freu
 > 美國作家與社會評論家，和皮爾斯夫婦合著 1951 年的《完形治療》。
 
 > [!person] 蘿拉．皮爾斯
+> ![蘿拉．皮爾斯](/static/people/lperls.webp)
+>
 > Laura Perls，1905–1990
-> 德國出生的心理學家，完形治療的共同創立者，在紐約主持完形治療學院數十年。
+> 德國出生的心理學家，完形治療的共同創立者，在紐約主持完形治療學院數十年。照片：[來源](https://images.squarespace-cdn.com/content/v1/631123074f750b6b035cad3c/1df2a067-9299-4264-9618-d5c24b6d8c7f/Perls__Laura.jpg)
 
 完形治療常被當成弗里茲．皮爾斯的理論，但完形治療的貢獻者至少出自三個人：蘿拉．皮爾斯（Laura Perls）、保羅．古德曼（Paul Goodman）和賀夫林（Ralph Hefferline）。
 
