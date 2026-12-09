@@ -114,6 +114,14 @@ function remarkCallouts() {
       const body = []
       if (rest.length) body.push({ type: "paragraph", children: rest })
       body.push(...node.children.slice(1))
+      // 人物卡沒有照片時，用姓氏的第一個字做成圓形頭像
+      if (type === "person" && !body.some((b) => b.children?.some((c) => c.type === "image"))) {
+        body.unshift({
+          type: "person-initial",
+          data: { hName: "figure", hProperties: { className: ["person-initial"], ariaHidden: "true" } },
+          children: [{ type: "text", value: Array.from(title.replace(/（.*）/, "").split("．").pop())[0] }],
+        })
+      }
       node.data = { hName: "blockquote", hProperties: { className: ["callout"], dataCallout: type } }
       node.children = [
         {

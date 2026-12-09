@@ -9,6 +9,18 @@ coverLink: "https://commons.wikimedia.org/wiki/Special:Redirect/page/14812426"
 description: 《伊底帕斯王》劇情大綱：索福克里斯的古希臘悲劇，伊底帕斯追查殺害先王的凶手，最後發現就是自己。也是佛洛伊德伊底帕斯情結的典故來源。
 ---
 
+> [!person] 西格蒙德．佛洛伊德
+> ![西格蒙德．佛洛伊德](/static/people/freud.webp)
+>
+> Sigmund Freud，1856–1939
+> 奧地利神經科醫師，精神分析的創立者，提出潛意識、本我自我超我和性心理發展階段。
+
+> [!person] 索福克里斯
+> ![索福克里斯](/static/people/sophocles.webp)
+>
+> Sophocles，約前 497–前 406
+> 古希臘三大悲劇作家之一，作品包括《伊底帕斯王》和《安蒂岡妮》。照片：shakko（CC BY-SA 3.0）
+
 索福克里斯（Sophocles）的古希臘悲劇，是 Freud 命名 [[伊底帕斯情結 Oedipus Complex|伊底帕斯情結]] 的典故來源。
 
 ## 劇情大綱

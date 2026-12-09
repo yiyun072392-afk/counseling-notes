@@ -41,6 +41,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halber
 
 這名醫生就是佛洛伊德。他的父親 Jacob Freud 在 1896 年 10 月過世，那封信寫於 1897 年 10 月 15 日，收信人是柏林的耳鼻喉科醫生 Wilhelm Fliess。
 
+> [!person] 索福克里斯
+> ![索福克里斯](/static/people/sophocles.webp)
+>
+> Sophocles，約前 497–前 406
+> 古希臘三大悲劇作家之一，作品包括《伊底帕斯王》和《安蒂岡妮》。照片：shakko（CC BY-SA 3.0）
+
 他想到的那齣悲劇，就是索福克里斯的[[《伊底帕斯王》（Oedipus Rex）|《伊底帕斯王》]]。
 
 ## 伊底帕斯情結是什麼
@@ -69,6 +75,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halber
 - 閹割焦慮逼他放下對母親的渴望，轉而認同父親，想成為像父親一樣的人。
 
 ### 女孩
+
+> [!person] 卡爾．榮格
+> ![卡爾．榮格](/static/people/jung.webp)
+>
+> Carl Gustav Jung，1875–1961
+> 瑞士精神科醫師，創立分析心理學，提出集體潛意識和原型。
 
 - 佛洛伊德認為，女孩發現自己沒有陽具，就產生陽具欽羨（penis envy），並將愛從母親轉向父親。
 - 女孩最後認同母親，用「將來生一個孩子」的心願取代陽具的欽羨。

@@ -36,6 +36,18 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Medusa_-_Google
 >
 > 父親隨後在倫敦去世，這本書卻留下來，成為後來自我心理學的重要起點。
 
+> [!person] 安娜．佛洛伊德
+> ![安娜．佛洛伊德](/static/people/annafreud.webp)
+>
+> Anna Freud，1895–1982
+> 佛洛伊德的小女兒，英國兒童精神分析師，整理出有系統的自我防衛機制，是自我心理學的奠基者。
+
+> [!person] 西格蒙德．佛洛伊德
+> ![西格蒙德．佛洛伊德](/static/people/freud.webp)
+>
+> Sigmund Freud，1856–1939
+> 奧地利神經科醫師，精神分析的創立者，提出潛意識、本我自我超我和性心理發展階段。
+
 ## 自我擋住焦慮的方法，就是防衛機制
 
 這些阻擋潛意識浮上檯面的方法，安娜•佛洛依德稱之為「自我防衛機制」（ego-defense mechanisms）。
@@ -79,6 +91,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Medusa_-_Google
 哈佛大學在 1930 年代末啟動一項研究，叫格蘭特研究（Grant Study）。
 
 研究者招募 [268 名大二男學生](https://www.harvardmagazine.com/print/562)，打算追蹤他們一輩子，看「正常」的成年人怎麼長大。
+
+> [!person] 喬治．范倫特
+> ![喬治．范倫特](/static/people/vaillant.webp)
+>
+> George Vaillant，1934 年生
+> 美國精神科醫師，主持哈佛大學的格蘭特研究數十年，把防衛機制依成熟度分成四個層級。照片：Vera de Kok（CC BY-SA 4.0）
 
 精神科醫師范倫特（George Vaillant）在 1967 年加入這項研究，訪談這些已經中年的男性。
 
@@ -165,6 +183,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Medusa_-_Google
 
 它們很常見，用多了容易形成焦慮和強迫的症狀。
 
+> [!person] 安娜．歐（貝莎．帕本海姆）
+> ![安娜．歐（貝莎．帕本海姆）](/static/people/pappenheim.webp)
+>
+> Bertha Pappenheim，1859–1936
+> 布洛伊爾的病人，「談話治療」一詞出自她；康復後成為德國猶太女權運動者和社工先驅。
+
 - 壓抑（repression）：把無法忍受的記憶或衝動推進潛意識，是最基本的一種防衛。
     - 例如：[[精神分析 Psychoanalysis|精神分析]]裡的安娜．歐，忘記自己看到狗喝水的那一幕。
 - 反向作用（reaction formation）：用相反的態度和行為，掩蓋自己不能接受的衝動。表現得極端、誇張、重複的時候，就可能是反向作用。
@@ -245,6 +269,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Medusa_-_Google
     - 例如：一名原本很崇拜老師的學生，考試成績不如預期後，立刻指責老師「根本不會教」。
 
 ### 保護自尊：合理化、補償
+
+> [!person] 阿爾弗雷德．阿德勒
+> ![阿爾弗雷德．阿德勒](/static/people/adler.webp)
+>
+> Alfred Adler，1870–1937
+> 奧地利醫師，早年參與佛洛伊德的精神分析圈子，後來另創個體心理學，重視自卑感和社會情懷。
 
 - 合理化（rationalization）：替自己不能接受的想法或行為找一個說得通的理由。常見的形式有四種：
     - 酸葡萄：得不到，就說它不值得。

@@ -39,6 +39,18 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Wien_-_Wohnhaus_Sigmund_Freu
 >
 > 往後三十多年，那扇門在他心裡一直沒有真正關上。
 
+> [!person] 西格蒙德．佛洛伊德
+> ![西格蒙德．佛洛伊德](/static/people/freud.webp)
+>
+> Sigmund Freud，1856–1939
+> 奧地利神經科醫師，精神分析的創立者，提出潛意識、本我自我超我和性心理發展階段。
+
+> [!person] 弗里茲．皮爾斯
+> ![弗里茲．皮爾斯](/static/people/fperls.webp)
+>
+> Fritz Perls，1893–1970
+> 德國出生的精神科醫師，和妻子蘿拉．皮爾斯一起創立完形治療。
+
 他想要的是一句肯定，得到的卻是一扇關上的門。
 
 然而，那扇門並沒有真正關上，一直留個空洞在弗里茲．皮爾斯的心裡。
@@ -50,6 +62,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Wien_-_Wohnhaus_Sigmund_Freu
 如果要終結遺憾，就必須覺察遺憾此刻怎麼影響你。
 
 ## 完形治療的核心是覺察：看見自己此刻正在做什麼
+
+> [!person] 威廉．賴希
+> ![威廉．賴希](/static/people/reich.webp)
+>
+> Wilhelm Reich，1897–1957
+> 奧地利精神分析師，主張性格會凍結在肌肉的緊繃裡，稱為「性格盔甲」。
 
 完形治療特別重視覺察身體，這份重視來自弗里茲．皮爾斯的督導分析師賴希（Wilhelm Reich）。
 
@@ -70,13 +88,47 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Wien_-_Wohnhaus_Sigmund_Freu
 
 ## 完形治療不只是「弗里茲．皮爾斯的完形治療」
 
+> [!person] 保羅．古德曼
+> ![保羅．古德曼](/static/people/goodman.webp)
+>
+> Paul Goodman，1911–1972
+> 美國作家與社會評論家，和皮爾斯夫婦合著 1951 年的《完形治療》。
+
+> [!person] 蘿拉．皮爾斯
+> Laura Perls，1905–1990
+> 德國出生的心理學家，完形治療的共同創立者，在紐約主持完形治療學院數十年。
+
 完形治療常被當成弗里茲．皮爾斯的理論，但完形治療的貢獻者至少出自三個人：蘿拉．皮爾斯（Laura Perls）、保羅．古德曼（Paul Goodman）和賀夫林（Ralph Hefferline）。
 
 1. 蘿拉．皮爾斯（Laura Perls）
 
+> [!person] 庫爾特．戈德斯坦
+> ![庫爾特．戈德斯坦](/static/people/goldstein.webp)
+>
+> Kurt Goldstein，1878–1965
+> 德國神經學家，研究腦傷士兵，提出有機體整體論，也是最早使用「自我實現」一詞的人。照片：Wikimedia Commons（CC BY-SA 4.0）
+
+> [!person] 馬克斯．韋特墨
+> ![馬克斯．韋特墨](/static/people/wertheimer.webp)
+>
+> Max Wertheimer，1880–1943
+> 德國心理學家，完形心理學的創始人之一，研究人怎麼把零散的刺激看成整體。
+
 她在法蘭克福大學讀心理學和哲學，老師包括完形心理學家韋特墨（Max Wertheimer）、神經學家戈德斯坦（Kurt Goldstein），並且由神經學家葛爾布（Adhémar Gelb）指導她的博士論文。
 
 完形心理學是蘿拉的老本行，而「完形」這個名字，就是借鑑完形心理學。
+
+> [!person] 馬丁．布伯
+> ![馬丁．布伯](/static/people/buber.webp)
+>
+> Martin Buber，1878–1965
+> 奧地利出生的猶太哲學家，著有《我與你》（Ich und Du），描述人與人之間真正的相遇。
+
+> [!person] 保羅．田立克
+> ![保羅．田立克](/static/people/tillich.webp)
+>
+> Paul Tillich，1886–1965
+> 德國出生的美國神學家，著有《存在的勇氣》（The Courage to Be）。
 
 她也跟著存在主義神學家布伯（Martin Buber）和田立克（Paul Tillich）學習。
 
@@ -117,6 +169,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Wien_-_Wohnhaus_Sigmund_Freu
 ## 經驗循環：需要從出現到滿足的六階段
 
 健康的人生是圖形上場、表演、退場的循環。
+
+> [!person] 約瑟夫．金克
+> ![約瑟夫．金克](/static/people/zinker.webp)
+>
+> Joseph Zinker，1934 年生
+> 美國完形治療師，克里夫蘭完形學院的早期成員，著有《完形治療的創造歷程》。照片：Dominik Reinecke（CC BY-SA 4.0）
 
 克里夫蘭完形學院的金克（Joseph Zinker）在 1977 年的《完形治療的創造歷程》（Creative Process in Gestalt Therapy）裡，把這個循環拆成六步，稱為經驗循環（cycle of experience）。
 
@@ -257,6 +315,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Wien_-_Wohnhaus_Sigmund_Freu
 
 空椅法讓個案用身體重演未竟事宜，語言遊戲則讓個案聽見自己說話的方式。
 
+> [!person] 路德維希．維根斯坦
+> ![路德維希．維根斯坦](/static/people/wittgenstein.webp)
+>
+> Ludwig Wittgenstein，1889–1951
+> 奧地利出生的哲學家，晚期在《哲學研究》提出「語言遊戲」。
+
 「語言遊戲」（language-game）這個詞借自哲學家維根斯坦（Ludwig Wittgenstein）。
 
 他在 1953 年出版的《哲學研究》（Philosophische Untersuchungen）裡主張：
@@ -297,6 +361,18 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Wien_-_Wohnhaus_Sigmund_Freu
 
 心理劇常和完形治療一起考，因為兩者很像，但心理劇屬於另一個學派。
 
+> [!person] 雅各．莫雷諾
+> ![雅各．莫雷諾](/static/people/moreno.webp)
+>
+> Jacob L. Moreno，1889–1974
+> 羅馬尼亞出生的精神科醫師，創立心理劇，也是團體心理治療的先驅。照片：Tiago M. Peixoto（CC BY）
+
+> [!person] 澤卡．莫雷諾
+> ![澤卡．莫雷諾](/static/people/zmoreno.webp)
+>
+> Zerka T. Moreno，1917–2016
+> 荷蘭出生的美國心理治療師，雅各．莫雷諾的妻子，和他一起發展心理劇的技術。照片：Varu1971（CC BY 3.0）
+
 心理劇（psychodrama）由莫雷諾（Jacob L. Moreno）和妻子澤卡（Zerka T. Moreno）借用劇場的概念，讓團體成員在舞台上演出自身困擾的治療取向。
 
 一場心理劇裡有這些角色：
@@ -313,6 +389,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Wien_-_Wohnhaus_Sigmund_Freu
 3. 觀後討論。
 
 心理劇的核心技術有這些：
+
+> [!person] 威廉．莎士比亞
+> ![威廉．莎士比亞](/static/people/shakespeare.webp)
+>
+> William Shakespeare，1564–1616
+> 英國劇作家，作品包括《哈姆雷》《馬克白》《李爾王》。
 
 - 替身（doubling）：一名成員站在主角身邊，說出主角沒說出口的心內話。
 - 鏡照（mirroring）：配角演出主角的樣子，讓主角用另一種視角看見自己。

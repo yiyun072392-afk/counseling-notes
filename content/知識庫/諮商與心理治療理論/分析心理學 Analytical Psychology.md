@@ -45,6 +45,18 @@ coverLink: "https://commons.wikimedia.org/wiki/File:George_Washington_Dampfer.jp
 >
 > 四年後，兩人斷絕往來。
 
+> [!person] 西格蒙德．佛洛伊德
+> ![西格蒙德．佛洛伊德](/static/people/freud.webp)
+>
+> Sigmund Freud，1856–1939
+> 奧地利神經科醫師，精神分析的創立者，提出潛意識、本我自我超我和性心理發展階段。
+
+> [!person] 卡爾．榮格
+> ![卡爾．榮格](/static/people/jung.webp)
+>
+> Carl Gustav Jung，1875–1961
+> 瑞士精神科醫師，創立分析心理學，提出集體潛意識和原型。
+
 老師是佛洛伊德，學生是瑞士精神科醫師榮格（Carl Gustav Jung）。
 
 兩人搭乘[「喬治華盛頓號」](https://www.americanheritage.com/1909-seventy-five-years-ago)前往美國克拉克大學演講。

@@ -50,6 +50,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Hero_lion_Dur-Sharrukin_Louv
 
 ## 吉爾伽美什恐懼的死亡，是每個人遲早都要面對的事
 
+> [!person] 歐文．亞隆
+> ![歐文．亞隆](/static/people/yalom.webp)
+>
+> Irvin D. Yalom，1931 年生
+> 美國精神科醫師，存在主義治療和團體治療的代表人物，提出四個終極關懷。照片：Masangina（CC BY-SA 3.0）
+
 存在主義治療師亞隆（Irvin Yalom）寫《凝視太陽》時，[第一章就從吉爾伽美什開始](https://www.yalom.com/staring-at-the-sun-excerpt)，引用他對著恩奇都屍體說的話：
 
 > 等我死去，我不也會像恩奇都一樣嗎？
@@ -61,6 +67,18 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Hero_lion_Dur-Sharrukin_Louv
 《吉爾伽美什史詩》早已記載存在主義治療所（existential therapy）的治療議題和方法。
 
 存在主義治療不是一套固定的技術，而是[一組取材自存在主義哲學的治療方法](https://doi.org/10.1037/a0037167)，幫助個案面對死亡、自由、孤獨和無意義等人生議題。
+
+> [!person] 馬丁．布伯
+> ![馬丁．布伯](/static/people/buber.webp)
+>
+> Martin Buber，1878–1965
+> 奧地利出生的猶太哲學家，著有《我與你》（Ich und Du），描述人與人之間真正的相遇。
+
+> [!person] 保羅．田立克
+> ![保羅．田立克](/static/people/tillich.webp)
+>
+> Paul Tillich，1886–1965
+> 德國出生的美國神學家，著有《存在的勇氣》（The Courage to Be）。
 
 它的哲學根源來自[齊克果、尼采、海德格、沙特、布伯和田立克](https://clinica.ispa.pt/sites/default/files/22._vos_et_al_2015.pdf)這些存在主義哲學家。
 
@@ -140,6 +158,18 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Hero_lion_Dur-Sharrukin_Louv
 
 存在主義治療沒有單一的創始人。
 
+> [!person] 維克多．法蘭可
+> ![維克多．法蘭可](/static/people/frankl.webp)
+>
+> Viktor Frankl，1905–1997
+> 奧地利精神科醫師，納粹集中營的倖存者，創立意義治療，著有《活出意義來》。照片：Franz Vesely（CC BY-SA 3.0 DE）
+
+> [!person] 羅洛．梅
+> ![羅洛．梅](/static/people/may.webp)
+>
+> Rollo May，1909–1994
+> 美國心理學家，把歐洲的存在主義思想帶進美國的心理治療，著有《焦慮的意義》《愛與意志》。
+
 柯瑞（Gerald Corey）的諮商理論教科書，介紹的[代表人物](https://www.brainscape.com/flashcards/6431441/packs/10108904)是法蘭可、羅洛．梅和亞隆三個人。
 
 ### 法蘭可：集中營裡找到的意義
@@ -147,6 +177,18 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Hero_lion_Dur-Sharrukin_Louv
 奧地利精神科醫師法蘭可（Viktor Frankl）在二戰期間，[在奧斯威辛、達豪等集中營度過三年](https://www.penguinrandomhouse.com/books/315814/the-will-to-meaning-by-viktor-e-frankl/9780142181263)。
 
 他在 1946 年出版[《活出意義來》](https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning)，前半部寫集中營的經歷，後半部介紹他創立的意義治療（logotherapy）。
+
+> [!person] 阿爾弗雷德．阿德勒
+> ![阿爾弗雷德．阿德勒](/static/people/adler.webp)
+>
+> Alfred Adler，1870–1937
+> 奧地利醫師，早年參與佛洛伊德的精神分析圈子，後來另創個體心理學，重視自卑感和社會情懷。
+
+> [!person] 西格蒙德．佛洛伊德
+> ![西格蒙德．佛洛伊德](/static/people/freud.webp)
+>
+> Sigmund Freud，1856–1939
+> 奧地利神經科醫師，精神分析的創立者，提出潛意識、本我自我超我和性心理發展階段。
 
 意義治療認為，[人最主要的動機是尋找意義](https://www.simplypsychology.org/logotherapy.html)，不是佛洛伊德說的享樂，也不是阿德勒說的權力，他稱尋找意義的動機為「意義意志」（will to meaning）。
 
@@ -164,6 +206,18 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Hero_lion_Dur-Sharrukin_Louv
 
 美國心理學家羅洛．梅（Rollo May）在 1958 年和兩位學者合編《存在》一書，[把歐洲的存在心理學介紹到美國](https://webspace.ship.edu/cgboer/may.html)。
 
+> [!person] 亞伯拉罕．馬斯洛
+> ![亞伯拉罕．馬斯洛](/static/people/maslow.webp)
+>
+> Abraham Maslow，1908–1970
+> 美國心理學家，人本心理學的代表人物，提出需求層次和自我實現。
+
+> [!person] 卡爾．羅傑斯
+> ![卡爾．羅傑斯](/static/people/rogers.webp)
+>
+> Carl Rogers，1902–1987
+> 美國心理學家，創立個人中心治療，提出真誠、無條件正向關懷和同理三個核心條件。
+
 他也是美國人本心理學的推手之一，和[[個人中心治療 Person-Centered Therapy|羅傑斯]]、馬斯洛同一個時代。
 
 梅最有名的概念是把焦慮[分成兩種](https://www.simplypsychology.org/rollo-may.html)：
@@ -180,6 +234,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Hero_lion_Dur-Sharrukin_Louv
 他也寫大量治療故事和小說，例如《當尼采哭泣》、《叔本華的眼淚》和《愛情劊子手》讓一般讀者也能讀懂存在主義。
 
 ### 此在分析：歐洲比美國更早起步
+
+> [!person] 路德維希．賓斯旺格
+> ![路德維希．賓斯旺格](/static/people/binswanger.webp)
+>
+> Ludwig Binswanger，1881–1966
+> 瑞士精神科醫師，結合海德格的哲學發展出此在分析。
 
 在美國發展存在主義治療之前，瑞士精神科醫師賓斯旺格（Ludwig Binswanger）和博斯（Medard Boss）已經把海德格的哲學用在治療上，稱為「此在分析」（Daseinsanalysis）。
 

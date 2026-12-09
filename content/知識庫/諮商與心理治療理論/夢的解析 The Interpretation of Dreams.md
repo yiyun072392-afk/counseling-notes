@@ -46,6 +46,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Pierre-Narcisse_Guérin_-_Mo
 >
 > 女病人沒好，不是他的錯。
 
+> [!person] 西格蒙德．佛洛伊德
+> ![西格蒙德．佛洛伊德](/static/people/freud.webp)
+>
+> Sigmund Freud，1856–1939
+> 奧地利神經科醫師，精神分析的創立者，提出潛意識、本我自我超我和性心理發展階段。
+
 這名醫生就是佛洛伊德，這個夢後來叫做[「伊爾瑪打針之夢」](https://en.wikipedia.org/wiki/Irma%27s_injection)，是他第一個從頭到尾仔細分析的夢。
 
 五年後，他寫信給好友開玩笑說：
@@ -103,6 +109,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Pierre-Narcisse_Guérin_-_Mo
 佛洛伊德的夢理論影響深遠，但後來有三種不同的聲音。
 
 ### 榮格：夢是傳遞訊息的管道
+
+> [!person] 卡爾．榮格
+> ![卡爾．榮格](/static/people/jung.webp)
+>
+> Carl Gustav Jung，1875–1961
+> 瑞士精神科醫師，創立分析心理學，提出集體潛意識和原型。
 
 [[分析心理學 Analytical Psychology|榮格]]認為，夢不是用來掩飾願望，而是直接用象徵對做夢者說話。
 

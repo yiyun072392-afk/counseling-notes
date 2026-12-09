@@ -44,7 +44,19 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Psyche-Waterhouse.jpg"
 >
 > 她把這種方法叫做「談話治療」，有時也開玩笑叫它「清煙囪」。
 
+> [!person] 安娜．歐（貝莎．帕本海姆）
+> ![安娜．歐（貝莎．帕本海姆）](/static/people/pappenheim.webp)
+>
+> Bertha Pappenheim，1859–1936
+> 布洛伊爾的病人，「談話治療」一詞出自她；康復後成為德國猶太女權運動者和社工先驅。
+
 這名女子就是心理學史上最有名的病人之一，化名「安娜．歐」（Anna O.），本名 [Bertha Pappenheim](https://en.wikipedia.org/wiki/Bertha_Pappenheim)。
+
+> [!person] 西格蒙德．佛洛伊德
+> ![西格蒙德．佛洛伊德](/static/people/freud.webp)
+>
+> Sigmund Freud，1856–1939
+> 奧地利神經科醫師，精神分析的創立者，提出潛意識、本我自我超我和性心理發展階段。
 
 每天來看她的醫生是 Josef Breuer。他把這個案例告訴年輕的同事佛洛伊德，兩人在 1895 年合寫《歇斯底里研究》。
 
@@ -137,6 +149,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Psyche-Waterhouse.jpg"
 
 這些策略叫做[[自我防衛機制 Ego-defense mechanisms|自我防衛機制]]。
 
+> [!person] 安娜．佛洛伊德
+> ![安娜．佛洛伊德](/static/people/annafreud.webp)
+>
+> Anna Freud，1895–1982
+> 佛洛伊德的小女兒，英國兒童精神分析師，整理出有系統的自我防衛機制，是自我心理學的奠基者。
+
 佛洛伊德的女兒安娜．佛洛伊德（Anna Freud）在 1936 年的《自我與防衛機制》裡，把它們整合成一套理論。
 
 壓抑（repression）是最基本的一種防衛機制：
@@ -176,6 +194,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Psyche-Waterhouse.jpg"
 古典精神分析理論認為，固著（fixation）會留下持續一輩子的痕跡。
 
 佛洛伊德的五個階段只看身體的欲望。
+
+> [!person] 艾瑞克．艾瑞克森
+> ![艾瑞克．艾瑞克森](/static/people/erikson.webp)
+>
+> Erik Erikson，1902–1994
+> 德國出生的美國精神分析師，提出涵蓋一生的八個心理社會發展階段。
 
 後來艾瑞克森（Erik Erikson）把焦點轉向人和社會的互動，提出涵蓋一生的八個[[心理社會發展階段]]。
 
@@ -218,6 +242,18 @@ Breuer 靠催眠讓安娜．歐說出往事，但不是每個病人都進得了�
 
 ### 離開佛洛伊德的學派
 
+> [!person] 阿爾弗雷德．阿德勒
+> ![阿爾弗雷德．阿德勒](/static/people/adler.webp)
+>
+> Alfred Adler，1870–1937
+> 奧地利醫師，早年參與佛洛伊德的精神分析圈子，後來另創個體心理學，重視自卑感和社會情懷。
+
+> [!person] 卡爾．榮格
+> ![卡爾．榮格](/static/people/jung.webp)
+>
+> Carl Gustav Jung，1875–1961
+> 瑞士精神科醫師，創立分析心理學，提出集體潛意識和原型。
+
 阿德勒和榮格離開的原因一樣：不同意佛洛伊德用性驅力解釋一切。
 
 - 阿德勒（Alfred Adler）：1911 年離開，創立個體心理學，重視人追求的目標和社會情懷，後來發展成[[阿德勒治療 Adlerian therapy|阿德勒治療]]。
@@ -226,6 +262,16 @@ Breuer 靠催眠讓安娜．歐說出往事，但不是每個病人都進得了�
 ### 留在精神分析裡的發展
 
 留下來的學派，焦點一步步從本能移到自我，再移到人與人的關係。
+
+> [!person] 約翰．鮑比
+> John Bowlby，1907–1990
+> 英國精神科醫師與精神分析師，結合動物行為學提出依附理論。
+
+> [!person] 凱倫．荷妮
+> ![凱倫．荷妮](/static/people/horney.webp)
+>
+> Karen Horney，1885–1952
+> 德國出生、後來移居美國的精神分析師，反駁佛洛伊德的陽具欽羨，主張文化和人際關係造成神經症。照片：Renate Horney Patterson（CC BY-SA 3.0）
 
 - 自我心理學（ego psychology）：安娜．佛洛伊德和 Heinz Hartmann 把重心從本我移到自我，看自我怎麼適應現實。艾瑞克森也屬於這一派。
 - [[客體關係理論 Object Relations Theory|客體關係理論]]（object relations theory）：「客體」指的是別人。Melanie Klein、Donald Winnicott 等人研究嬰兒和照顧者的關係，怎麼在心裡留下影響一生的人際模板。
