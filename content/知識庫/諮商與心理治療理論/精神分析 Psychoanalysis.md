@@ -52,6 +52,12 @@ coverLink: "https://commons.wikimedia.org/wiki/File:Psyche-Waterhouse.jpg"
 
 這名女子就是心理學史上最有名的病人之一，化名「安娜．歐」（Anna O.），本名 [Bertha Pappenheim](https://en.wikipedia.org/wiki/Bertha_Pappenheim)。
 
+> [!person] 約瑟夫．布洛伊爾
+> ![約瑟夫．布洛伊爾](/static/people/breuer.webp)
+>
+> Josef Breuer，1842–1925
+> 奧地利醫師，治療安娜．歐時發現讓病人說出往事可以減輕症狀，和佛洛伊德合著《歇斯底里研究》。
+
 > [!person] 西格蒙德．佛洛伊德
 > ![西格蒙德．佛洛伊德](/static/people/freud.webp)
 >
